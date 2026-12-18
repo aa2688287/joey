@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11121b"><title>Set your password | GoShorty</title><link rel="stylesheet" href="../assets/css/styles.css"></head>
+<body class="auth-page"><header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">g</span><span>go<span class="brand-light">shorty</span></span></a></header>
+<main class="auth-shell"><div class="auth-art"><div class="auth-glow"></div><span class="eyebrow">YOUR ACCOUNT, YOUR WAY</span><h1>One more step.<br><span>Set your password.</span></h1><p>Create a password to securely access your GoShorty customer account.</p><div class="auth-ribbon"></div></div>
+<section class="auth-card"><span class="eyebrow">CUSTOMER PORTAL</span><h2>Set password</h2><p class="muted">Choose a password you'll remember.</p><form id="password-form"><label>New password<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><label>Confirm password<input name="confirm_password" type="password" minlength="8" autocomplete="new-password" required></label><p class="form-status" id="password-status" role="status"></p><button class="primary-button full-button" type="submit">Save password <span>→</span></button></form></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/config.js"></script><script>
+(() => {
+ const form=document.getElementById("password-form"),status=document.getElementById("password-status"),cfg=window.GOSHORTY_CONFIG||{};
+ form.addEventListener("submit",async e=>{e.preventDefault();const btn=form.querySelector("button");btn.disabled=true;status.textContent="Saving your password…";
+ try{if(!cfg.SUPABASE_ANON_KEY||cfg.SUPABASE_ANON_KEY.startsWith("ADD_"))throw new Error("The Supabase publishable key has not been configured yet.");
+ const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);const v=new FormData(form),password=v.get("password");
+ if(password!==v.get("confirm_password"))throw new Error("Your passwords do not match.");
+ if(password.length<8)throw new Error("Use at least 8 characters.");
+ const {data:{session},error:sessionError}=await sb.auth.getSession();if(sessionError)throw sessionError;if(!session)throw new Error("This password link is invalid or has expired. Please request a new password email.");
+ const {error}=await sb.auth.updateUser({password});if(error)throw error;status.textContent="Password saved. Taking you to your account…";location.href="../dashboard.html";
+ }catch(err){status.textContent=err.message||"Unable to save your password.";btn.disabled=false;}
+ });
+})();
+</script></body></html>

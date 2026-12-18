@@ -123,3 +123,7 @@ body.portal-page{
  .portal-nav a,.portal-nav button{padding:0 9px}
  .portal-welcome h1{font-size:28px}
 }
+
+/* Mobile navigation and short-screen safety overrides */
+.portal-nav a:nth-child(2){display:inline-flex}
+@media(max-width:380px){.portal-header{height:auto;min-height:0}}

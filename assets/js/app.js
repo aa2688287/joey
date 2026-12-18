@@ -33,19 +33,20 @@
     status.textContent = "Preparing secure checkout…"; btn.disabled = true;
     try {
       const sb = client(), fd = new FormData(quote), data = Object.fromEntries(fd.entries());
-      data.customer_name = [data.title,data.first_name,data.last_name].filter(Boolean).join(" ");
-      data.customer_email = data.email;
-      data.customer_phone = data.phone;
-      data.customer_address = data.address;
-      data.driver_date_of_birth = data.date_of_birth;
-      data.driving_license_number = data.driving_licence_number;
-      data.vehicle_registration = data.registration;
-      data.vehicle_make = data.make;
-      data.vehicle_model = data.model;
-      data.vehicle_year = data.year;
-      data.vehicle_colour = data.colour;
-      data.vehicle_fuel_type = data.fuel_type;
-      data.cover_type = "Fully comprehensive";
+      data.firstName = data.first_name;
+      data.lastName = data.last_name;
+      data.customerName = [data.first_name,data.last_name].filter(Boolean).join(" ");
+      data.customerEmail = data.email;
+      data.customerPhone = data.phone;
+      data.address = [data.address,data.postcode].filter(Boolean).join(", ");
+      data.dateOfBirth = data.date_of_birth;
+      data.drivingLicenseNumber = data.driving_licence_number;
+      data.vehicleMake = data.make;
+      data.vehicleModel = data.model;
+      data.vehicleYear = data.year;
+      data.vehicleColour = data.colour;
+      data.fuelType = data.fuel_type;
+      data.coverStart = new Date(data.cover_start).toISOString();
       const {data:out,error} = await sb.functions.invoke(cfg.CHECKOUT_FUNCTION,{body:data});
       if (error) throw error;
       const url = out?.url || out?.checkout_url || out?.session_url;
@@ -64,7 +65,7 @@
     try {
       const sb = client(), v = Object.fromEntries(new FormData(sign).entries());
       const {data,error} = await sb.functions.invoke(cfg.CUSTOMER_SIGN_IN_FUNCTION,{
-        body:{email:v.email,postcode:v.postcode,date_of_birth:v.date_of_birth,password:v.password}
+        body:{email:v.email,postcode:v.postcode,dateOfBirth:v.date_of_birth}
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);

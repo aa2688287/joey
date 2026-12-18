@@ -4,7 +4,7 @@
    Never put a service_role or secret key in this public file. */
 window.GOSHORTY_CONFIG = {
   SUPABASE_URL: "https://koaseuqmbelvxuzrvwnv.supabase.co",
-  SUPABASE_ANON_KEY: "ADD_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE",
+  SUPABASE_ANON_KEY: "sb_publishable_xrYJCCtbkxaKH8L2ZXjozA_QXqCtAvg",
   SITE_URL: "https://goshorty.org",
   CHECKOUT_FUNCTION: "create-checkout-session",
   CUSTOMER_SIGN_IN_FUNCTION: "customer-sign-in"

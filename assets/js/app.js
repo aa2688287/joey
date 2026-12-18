@@ -69,6 +69,7 @@
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
+      if (data?.verified !== true) throw new Error("We couldn’t match those details to a paid policy. Check your email, postcode and date of birth.");
       if (data?.session) {
         const {error:sessionError} = await sb.auth.setSession(data.session);
         if (sessionError) throw sessionError;

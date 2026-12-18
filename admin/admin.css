@@ -12,3 +12,6 @@
 .admin-page .admin-panel{background:rgba(26,28,41,.94);border-color:rgba(255,255,255,.15);backdrop-filter:blur(8px)}
 .admin-page .stats article{background:rgba(26,28,41,.91);border-color:rgba(255,255,255,.18)}
 @media(max-width:520px){.admin-wordmark{font-size:27px}.admin-brand-dashes i{width:11px}}
+
+/* Remove the oversized decorative ribbon/S artwork from the admin screen. */
+.admin-home-art{display:none!important}

@@ -1,1 +1,71 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11121b"><title>Sign in | GoShorty</title><link rel="stylesheet" href="assets/css/styles.css"></head><body class="auth-page"><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">g</span><span>go<span class="brand-light">shorty</span></span></a><a class="signin-link" href="index.html">Home</a></header><main class="auth-shell"><div class="auth-art"><div class="auth-glow"></div><span class="eyebrow">WELCOME BACK</span><h1>Your cover.<br><span>Your account.</span></h1><p>Sign in to view your policies, documents and account details.</p><div class="auth-ribbon"></div></div><section class="auth-card"><span class="eyebrow">CUSTOMER PORTAL</span><h2>Sign in</h2><p class="muted">Enter your details to access your account.</p><form id="signin-form"><label>Email address<input name="email" type="email" autocomplete="email" required></label><label>Postcode<input name="postcode" autocomplete="postal-code" required></label><label>Date of birth<input name="date_of_birth" type="date" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><p class="form-status" id="signin-status" role="status"></p><button class="primary-button full-button" type="submit">Sign in <span>→</span></button></form><a class="text-link" href="#" id="forgot-password">Forgotten your password?</a><div class="auth-foot">Need a quote? <a href="index.html">Get started</a></div></section></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/config.js"></script><script src="assets/js/app.js"></script></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1c1e2b">
+  <meta name="description" content="Sign in to your GoShorty account to view your quotes and policies.">
+  <title>Login to GoShorty | GoShorty</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="auth-page reference-signin">
+  <main class="signin-screen">
+    <svg class="signin-art" viewBox="0 0 384 832" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="signin-ribbon-colour" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#5fe096"/>
+          <stop offset=".33" stop-color="#4eb0c4"/>
+          <stop offset=".68" stop-color="#3672fa"/>
+          <stop offset=".93" stop-color="#c23afc"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#signin-ribbon-colour)" d="M-22 435 0 421c21-13 47-24 77-33 24-7 49-12 73-16 35-5 73-9 110-9 49-1 94 0 140 2v100c-47-2-91-3-133-2-44 1-83 4-118 10-26 4-48 10-67 16-21 7-37 15-47 27-11 10-15 22-15 34 0 11 5 21 15 30 12 12 30 21 50 27 34 10 73 14 113 21 35 7 68 15 100 25 35 11 62 23 84 35l18 8v157h-65l8-18c12-12 24-26 24-34 0-5-5-9-17-18-15-11-37-21-67-30-28-10-51-19-83-27-35-9-72-13-107-18-25-4-44-8-63-15-12-5-22-10-30-17l-20-13z"/>
+    </svg>
+    <header class="signin-header">
+      <a class="signin-brand" href="index.html" aria-label="GoShorty home">
+        <strong>GoShorty</strong>
+        <span class="signin-dashes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </a>
+      <a class="signin-home-link" href="index.html">Back to home</a>
+    </header>
+
+    <section class="signin-content">
+      <div class="signin-heading">
+        <span class="signin-eyebrow">YOUR GOSHORTY ACCOUNT</span>
+        <h1>Login to view your quotes and policies</h1>
+      </div>
+
+      <section class="signin-panel" aria-labelledby="login-details-title">
+        <h2 id="login-details-title">Login details</h2>
+        <form id="signin-form" class="signin-form">
+          <label>Email
+            <input name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+          </label>
+          <label>Postcode
+            <input name="postcode" autocomplete="postal-code" placeholder="e.g. SE1 2AB" autocapitalize="characters" required>
+          </label>
+          <label>Date of birth
+            <input name="date_of_birth" type="date" autocomplete="bday" required>
+          </label>
+          <label>Password
+            <input name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+          </label>
+          <p class="signin-status" id="signin-status" role="status" aria-live="polite"></p>
+          <button class="signin-continue" type="submit">Continue <span aria-hidden="true">→</span></button>
+        </form>
+        <a class="signin-forgot" href="#" id="forgot-password">Forgotten your password?</a>
+      </section>
+      <p class="signin-help">Don't have an account yet? <a href="quote.html">Get a quote</a></p>
+    </section>
+
+    <footer class="signin-footer">
+      <span>GoShorty</span>
+      <a href="index.html">Home</a>
+      <a href="quote.html">Get a quote</a>
+    </footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -48,7 +48,7 @@
  function renderProfile(){
   const o=latestPersonalOrder(),name=raw(o,"customer_name")||raw(user.user_metadata,"full_name","name");
   const address=raw(o,"customer_address","address")||"—";
-  const postcode=raw(o,"postcode","customer_postcode")||(String(address).match(/[A-Z]{1,2}\\d[A-Z\\d]?\\s*\\d[A-Z]{2}/i)||[])[0]||"Not separately recorded";
+  const postcode=raw(o,"postcode","customer_postcode")||(String(address).match(/[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}/i)||[])[0]||"Not separately recorded";
   const fields=[
    ["Title",val(o,"driver_title","title")],["Full name",name||"—"],["Email address",user.email],
    ["Phone number",val(o,"customer_phone","phone")],["Full address",address],["Postcode",postcode],

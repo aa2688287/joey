@@ -202,3 +202,112 @@ body.home-page.reference-home{
 @media(prefers-reduced-motion:reduce){
   .reference-home *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* Quote page: same charcoal canvas and multicolour ribbon as the home screen. */
+body.reference-quote{
+  min-height:100vh;
+  margin:0;
+  overflow-x:hidden;
+  background:#1c1e2b;
+  color:#20212a;
+  font-family:Arial,Helvetica,sans-serif;
+}
+.reference-quote .quote-screen{
+  position:relative;
+  min-height:100vh;
+  isolation:isolate;
+  padding:1px 18px 55px;
+  overflow:hidden;
+  background:#1c1e2b;
+}
+.reference-quote .quote-art{
+  position:absolute;
+  z-index:-1;
+  top:0;
+  left:50%;
+  width:min(100%,560px);
+  height:100%;
+  min-height:100vh;
+  transform:translateX(-50%);
+  pointer-events:none;
+  opacity:.82;
+}
+.reference-quote .quote-brand{
+  width:min(100%,520px);
+  margin:30px auto 26px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.reference-quote .quote-brand>a:first-child{display:inline-flex;flex-direction:column;color:#fff;text-decoration:none}
+.reference-quote .quote-brand strong{font-size:36px;line-height:1;font-weight:800;letter-spacing:-2px}
+.reference-quote .quote-brand-dashes{display:flex;gap:4px;margin-top:6px}
+.reference-quote .quote-brand-dashes i{width:15px;height:2px;display:block;transform:skewX(-35deg);background:#64dfaa}
+.reference-quote .quote-brand-dashes i:nth-child(2){background:#60d5be}
+.reference-quote .quote-brand-dashes i:nth-child(3){background:#58bbd4}
+.reference-quote .quote-brand-dashes i:nth-child(4){background:#5596e7}
+.reference-quote .quote-brand-dashes i:nth-child(5){background:#685cf5}
+.reference-quote .quote-brand-dashes i:nth-child(6){background:#ab4df4}
+.reference-quote .quote-brand-dashes i:nth-child(7){background:#d343ee}
+.reference-quote .quote-signin{color:#fff;font-size:13px;text-decoration:none}
+.reference-quote .quote-content{position:relative;width:min(100%,520px);margin:0 auto}
+.reference-quote .quote-back{display:inline-block;color:#fff;font-size:13px;text-decoration:none;margin:0 0 15px}
+.reference-quote .quote-intro{text-align:center;color:#fff;margin:0 0 20px}
+.reference-quote .quote-intro>span{font-size:10px;font-weight:800;letter-spacing:2px;color:#b8a0f2}
+.reference-quote .quote-intro h1{font-size:clamp(28px,7vw,39px);line-height:1.12;letter-spacing:-1.5px;margin:8px 0}
+.reference-quote .quote-intro p{font-size:13px;color:#e1deeb;margin:0}
+.reference-quote .quote-white-card{
+  width:100%;
+  padding:24px;
+  border-radius:16px;
+  background:#fff;
+  color:#22232c;
+  box-shadow:0 18px 60px #0005;
+}
+.reference-quote .quote-field-section+.quote-field-section{border-top:1px solid #e8e8ed;margin-top:24px;padding-top:22px}
+.reference-quote .quote-field-section h2{font-size:18px;font-weight:800;color:#242532;margin:0 0 15px}
+.reference-quote .quote-field-section>label,.reference-quote .quote-start{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin:0 0 13px;
+  color:#343542;
+  font-size:12px;
+  font-weight:700;
+}
+.reference-quote .quote-field-section>label input,.reference-quote .quote-field-section>label select,.reference-quote .quote-start input{
+  display:block;
+  width:100%;
+  height:46px;
+  padding:0 12px;
+  border:1px solid #d9dbe3;
+  border-radius:7px;
+  outline:0;
+  background:#fff;
+  color:#22232c;
+  font:400 15px Arial,Helvetica,sans-serif;
+}
+.reference-quote .quote-field-section>label input:focus,.reference-quote .quote-field-section>label select:focus,.reference-quote .quote-start input:focus{border-color:#8061d6;box-shadow:0 0 0 3px #8061d61c}
+.reference-quote .quote-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:17px}
+.reference-quote .quote-plan{position:relative;cursor:pointer}
+.reference-quote .quote-plan input{position:absolute;opacity:0}
+.reference-quote .quote-plan span{display:flex;min-height:100px;flex-direction:column;padding:12px;border:1px solid #d9dbe3;border-radius:8px;background:#fff;color:#242532}
+.reference-quote .quote-plan input:checked+span{border:2px solid #8061d6;background:#f5f1ff;padding:11px}
+.reference-quote .quote-plan b{font-size:12px}
+.reference-quote .quote-plan strong{font-size:23px;margin:5px 0}
+.reference-quote .quote-plan small{font-size:10px;color:#777987}
+.reference-quote .quote-start{margin-top:5px}
+.reference-quote .quote-status{min-height:18px;color:#a34a27;font-size:12px}
+.reference-quote .quote-submit{width:100%;min-height:49px;border:0;border-radius:999px;background:#6fed9b;color:#102331;font-size:14px;font-weight:800;cursor:pointer}
+.reference-quote .quote-submit span{margin-left:8px;font-size:18px}
+.reference-quote .quote-disclaimer{font-size:10px;line-height:1.55;color:#777987;margin:14px 0 0}
+@media(max-width:420px){
+  .reference-quote .quote-screen{padding-left:13px;padding-right:13px}
+  .reference-quote .quote-brand{margin-top:22px;margin-bottom:20px}
+  .reference-quote .quote-brand strong{font-size:32px}
+  .reference-quote .quote-white-card{padding:19px 16px}
+  .reference-quote .quote-plans{gap:6px}
+  .reference-quote .quote-plan span{padding:10px 8px}
+  .reference-quote .quote-plan input:checked+span{padding:9px 7px}
+}

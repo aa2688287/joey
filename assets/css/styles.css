@@ -362,3 +362,222 @@ body.reference-quote{background:#1c1e2b}
   .reference-quote .quote-field-section>label,
   .reference-quote .quote-start{margin-bottom:7px}
 }
+
+
+/* GoShorty customer login: reference-inspired white login panel on the
+   same dark navy and gradient ribbon canvas as the homepage. */
+body.reference-signin{
+  min-height:100vh;
+  margin:0;
+  overflow-x:hidden;
+  background:#1c1e2b;
+  color:#242532;
+  font-family:Arial,Helvetica,sans-serif;
+}
+.reference-signin .signin-screen{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  min-height:100vh;
+  flex-direction:column;
+  overflow:hidden;
+  background:#1c1e2b;
+}
+.reference-signin .signin-art{
+  position:fixed;
+  z-index:-1;
+  inset:0 auto 0 50%;
+  width:100%;
+  max-width:430px;
+  height:100dvh;
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+.reference-signin .signin-header{
+  width:min(100%,1000px);
+  min-height:92px;
+  margin:0 auto;
+  padding:20px 26px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.reference-signin .signin-brand{
+  display:inline-flex;
+  flex-direction:column;
+  color:#fff;
+  text-decoration:none;
+}
+.reference-signin .signin-brand strong{
+  font-size:36px;
+  line-height:1;
+  font-weight:800;
+  letter-spacing:-2px;
+}
+.reference-signin .signin-dashes{
+  display:flex;
+  gap:4px;
+  margin-top:6px;
+}
+.reference-signin .signin-dashes i{
+  display:block;
+  width:15px;
+  height:2px;
+  transform:skewX(-35deg);
+  background:#64dfaa;
+}
+.reference-signin .signin-dashes i:nth-child(2){background:#60d5be}
+.reference-signin .signin-dashes i:nth-child(3){background:#58bbd4}
+.reference-signin .signin-dashes i:nth-child(4){background:#5596e7}
+.reference-signin .signin-dashes i:nth-child(5){background:#685cf5}
+.reference-signin .signin-dashes i:nth-child(6){background:#ab4df4}
+.reference-signin .signin-dashes i:nth-child(7){background:#d343ee}
+.reference-signin .signin-home-link{
+  color:#fff;
+  font-size:13px;
+  text-decoration:none;
+}
+.reference-signin .signin-home-link:hover,
+.reference-signin .signin-footer a:hover{color:#bca2f5}
+.reference-signin .signin-content{
+  width:min(100% - 36px,460px);
+  margin:clamp(30px,7vh,72px) auto 55px;
+}
+.reference-signin .signin-heading{
+  margin:0 0 25px;
+  text-align:center;
+  color:#fff;
+}
+.reference-signin .signin-eyebrow{
+  color:#c2a8f5;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.reference-signin .signin-heading h1{
+  max-width:430px;
+  margin:11px auto 0;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:clamp(27px,6vw,36px);
+  line-height:1.16;
+  font-weight:800;
+  letter-spacing:-1.2px;
+}
+.reference-signin .signin-panel{
+  padding:28px 30px 25px;
+  border-radius:13px;
+  background:#fff;
+  color:#242532;
+  box-shadow:0 16px 55px rgba(0,0,0,.28);
+}
+.reference-signin .signin-panel h2{
+  margin:0 0 21px;
+  padding-bottom:15px;
+  border-bottom:1px solid #e9e9ee;
+  color:#292a35;
+  font-size:19px;
+  font-weight:800;
+}
+.reference-signin .signin-form{
+  display:grid;
+  gap:15px;
+}
+.reference-signin .signin-form label{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  color:#353643;
+  font-size:12px;
+  font-weight:700;
+}
+.reference-signin .signin-form input{
+  display:block;
+  width:100%;
+  height:47px;
+  padding:0 13px;
+  border:1px solid #d8d9e0;
+  border-radius:6px;
+  outline:0;
+  background:#fff;
+  color:#242532;
+  font:400 15px Arial,Helvetica,sans-serif;
+}
+.reference-signin .signin-form input::placeholder{color:#999aa5}
+.reference-signin .signin-form input:focus{
+  border-color:#8061d6;
+  box-shadow:0 0 0 3px rgba(128,97,214,.13);
+}
+.reference-signin .signin-status{
+  min-height:0;
+  margin:0;
+  color:#a34a27;
+  font-size:12px;
+  line-height:1.4;
+}
+.reference-signin .signin-status:empty{display:none}
+.reference-signin .signin-continue{
+  display:flex;
+  width:100%;
+  min-height:49px;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  border:0;
+  border-radius:6px;
+  background:#6fed9b;
+  color:#142b20;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+}
+.reference-signin .signin-continue:hover{filter:brightness(.96)}
+.reference-signin .signin-continue:disabled{opacity:.65;cursor:wait}
+.reference-signin .signin-continue span{font-size:19px}
+.reference-signin .signin-forgot{
+  display:inline-block;
+  margin-top:17px;
+  color:#6945bd;
+  font-size:12px;
+  font-weight:700;
+  text-decoration:none;
+}
+.reference-signin .signin-forgot:hover{text-decoration:underline}
+.reference-signin .signin-help{
+  margin:19px 0 0;
+  color:#e3e0ec;
+  text-align:center;
+  font-size:12px;
+}
+.reference-signin .signin-help a{color:#c6aaff;font-weight:700}
+.reference-signin .signin-footer{
+  width:min(100%,1000px);
+  margin:auto auto 0;
+  padding:20px 26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:25px;
+  color:#c7c4d2;
+  font-size:11px;
+}
+.reference-signin .signin-footer span{font-weight:800;color:#fff}
+.reference-signin .signin-footer a{color:#d1cede;text-decoration:none}
+@media(max-width:520px){
+  .reference-signin .signin-header{min-height:78px;padding:17px 19px}
+  .reference-signin .signin-brand strong{font-size:32px}
+  .reference-signin .signin-content{width:calc(100% - 30px);margin:28px auto 42px}
+  .reference-signin .signin-heading{margin-bottom:20px}
+  .reference-signin .signin-heading h1{font-size:29px}
+  .reference-signin .signin-panel{padding:22px 18px 21px}
+  .reference-signin .signin-form{gap:13px}
+  .reference-signin .signin-form input{height:45px}
+  .reference-signin .signin-footer{gap:18px;padding:18px 14px;font-size:10px}
+}
+@media(max-height:700px) and (min-width:521px){
+  .reference-signin .signin-content{margin-top:18px;margin-bottom:25px}
+  .reference-signin .signin-heading{margin-bottom:16px}
+  .reference-signin .signin-panel{padding-top:20px;padding-bottom:18px}
+  .reference-signin .signin-form{gap:10px}
+  .reference-signin .signin-form input{height:41px}
+}

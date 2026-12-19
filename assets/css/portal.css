@@ -127,3 +127,17 @@ body.portal-page{
 /* Mobile navigation and short-screen safety overrides */
 .portal-nav a:nth-child(2){display:inline-flex}
 @media(max-width:380px){.portal-header{height:auto;min-height:0}}
+
+
+/* Match the homepage GoShorty wordmark in the customer dashboard header */
+.portal-header .portal-brand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;color:#fff;text-decoration:none;white-space:nowrap}
+.portal-header .portal-brand-name{font-family:Arial,Helvetica,sans-serif;font-size:27px;font-weight:800;letter-spacing:-1.7px;line-height:1}
+.portal-header .portal-brand .brand-dashes{display:flex;gap:4px;width:max-content;margin-top:5px}
+.portal-header .portal-brand .brand-dashes i{display:block;width:12px;height:2px;transform:skewX(-35deg);background:#64dfaa}
+.portal-header .portal-brand .brand-dashes i:nth-child(2){background:#60d5be}
+.portal-header .portal-brand .brand-dashes i:nth-child(3){background:#58bbd4}
+.portal-header .portal-brand .brand-dashes i:nth-child(4){background:#5596e7}
+.portal-header .portal-brand .brand-dashes i:nth-child(5){background:#685cf5}
+.portal-header .portal-brand .brand-dashes i:nth-child(6){background:#ab4df4}
+.portal-header .portal-brand .brand-dashes i:nth-child(7){background:#d343ee}
+@media(max-width:700px){.portal-header .portal-brand-name{font-size:23px}.portal-header .portal-brand .brand-dashes i{width:10px}}

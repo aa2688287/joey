@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GoShorty | Certificate of Motor Insurance</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/config.js"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -177,7 +178,7 @@ async function loadDocument() {
     let query = client
       .from("orders")
       .select("*")
-      .eq("customer_email", session.user.email);
+      .eq("user_id", session.user.id);
 
     if (policyId) {
       query = query.eq("id", policyId);

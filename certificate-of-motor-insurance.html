@@ -83,10 +83,7 @@ body{background:#11121b}
     section("4. Date of expiry of insurance",[["Expiry",fmt(get(o,"cover_end","end_date","policy_end","expiry_date","expires_at"))],["Policy reference",get(o,"order_reference","policy_number","reference","id")]])+
     section("5. Persons or classes of persons entitled to drive",[["Driver entitlement","Pending insurer-approved wording"],["Driving licence number",get(o,"driving_license_number","licence_number")],["Date of birth",dateOnly(get(o,"driver_date_of_birth","date_of_birth","dob"))]])+
     section("6. Limitations as to use",[["Permitted use","Pending insurer-approved wording"],["Cover level","Fully comprehensive (as recorded)"],["Recorded policy status",get(o,"status")],["Recorded payment status",get(o,"payment_status")]])+
-  }catch(e){
-   const state=$("#state");
-   if(state)state.textContent=e.message||"Unable to load this draft certificate.";
-   else $("#paper").textContent=e.message||"Unable to load this draft certificate.";
+
   }
  }
  run();

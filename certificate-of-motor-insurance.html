@@ -15,9 +15,8 @@ button{border:0;border-radius:4px;padding:8px 12px;background:#2463a6;color:#fff
 button.secondary{background:#fff;color:#2463a6;border:1px solid #2463a6}
 .document{max-width:1080px;margin:auto;background:#fff;padding:24px 28px;box-shadow:0 2px 14px #13294b12}
 .header{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:14px;gap:12px;border-bottom:2px solid #07549b}
-.portal-brand{display:inline-flex;flex-direction:column;text-decoration:none;line-height:1}
-.portal-brand-name{font-size:27px;font-weight:800;letter-spacing:-1px;color:#07549b}
-.brand-caption{font-size:8px;color:#52677e;letter-spacing:1px;margin-top:4px}
+.portal-brand{display:inline-flex;align-items:center;text-decoration:none;line-height:1}
+.allianz-logo{display:block;width:164px;height:auto;max-width:100%}
 .doc-type{text-align:right;color:#637187;font-size:9px;line-height:1.45}
 .doc-type strong{display:block;color:#26233a;font-size:12px}
 h1{font-size:19px;line-height:1.15;margin:0 0 5px;color:#202033}
@@ -99,9 +98,12 @@ h1{font-size:19px;line-height:1.15;margin:0 0 5px;color:#202033}
 <main class="document" id="document" style="display:none">
 
 <header class="header">
- <div class="portal-brand" aria-label="Insurer information">
-  <span class="portal-brand-name">INSURER</span>
-  <span class="brand-caption">POLICY DOCUMENT</span>
+ <div class="portal-brand" aria-label="Allianz">
+  <svg class="allianz-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 76" role="img" aria-label="Allianz">
+   <text x="0" y="54" fill="#003781" font-family="Arial, Helvetica, sans-serif" font-size="55" font-weight="700" letter-spacing="-2">Allianz</text>
+   <circle cx="267" cy="37" r="29" fill="none" stroke="#003781" stroke-width="5"/>
+   <path d="M250 52V28h8v24zm14 0V20h8v32zm14 0V32h8v20z" fill="#003781"/>
+  </svg>
  </div>
  <div class="doc-type">CUSTOMER POLICY DOCUMENT
  <strong>Certificate of Motor Insurance</strong>

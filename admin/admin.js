@@ -53,7 +53,7 @@
     title:v("title"),customerName:v("name"),customerEmail:v("customer-email"),customerPhone:v("phone"),
     dateOfBirth:v("dob"),occupation:v("occupation"),address:v("address"),drivingLicenseNumber:v("licence"),
     registration:v("reg"),vehicleMake:v("make"),vehicleModel:v("model"),vehicleYear:v("year"),
-    vehicleColour:v("colour"),fuelType:v("fuel"),plan:v("plan"),amountPence:Math.round(price*100),
+    vehicleColour:v("colour"),vehicleValue:Number(v("vehicle-value")),fuelType:v("fuel"),plan:v("plan"),amountPence:Math.round(price*100),
     coverStart:new Date(v("start")).toISOString()
    };
    const result=await api("create-free-order",customer);

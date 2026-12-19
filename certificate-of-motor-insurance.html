@@ -32,7 +32,7 @@ h1{font-size:19px;line-height:1.15;margin:0 0 5px;color:#202033}
 .clause{display:flex;gap:8px;justify-content:space-between;align-items:baseline;margin:0;padding:2px 0;font-size:10px;line-height:1.4;color:#29364a;overflow-wrap:anywhere}
 .clause strong{font-weight:600;color:#5c6575;min-width:155px}
 .clause span{flex:1;text-align:left}
-.summary{background:#f7f6fa;border:1px solid #ded9e8;border-radius:3px;padding:12px 14px}
+.summary{background:#fff;border:1px solid #cbd8e8;border-radius:5px;padding:12px 14px;box-shadow:0 2px 9px rgba(26,62,105,.07)}
 .summary h2{font-size:13px;color:#2463a6;margin:0 0 10px;padding-bottom:2px}
 .summary-row{padding:0 0 8px;margin:0 0 8px;font-size:10px;line-height:1.4;color:#354052;overflow-wrap:anywhere}
 .summary-row:last-child{margin-bottom:0;padding-bottom:0}
@@ -57,22 +57,22 @@ h1{font-size:19px;line-height:1.15;margin:0 0 5px;color:#202033}
  .doc-type strong{font-size:10px}
  h1{font-size:16px;margin-bottom:4px}
  .intro{font-size:9px;margin-bottom:10px}
- .layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .layout{grid-template-columns:minmax(0,1fr) minmax(112px,40%);gap:9px;align-items:start}
  .sections{order:1}
- .summary{order:2;padding:10px 11px}
- .summary h2{font-size:12px;margin-bottom:8px}
- .summary-row{padding-bottom:6px;margin-bottom:6px;font-size:9px}
- .summary-row small{font-size:7px}
- .summary-row strong{font-size:9px}
+ .summary{order:2;padding:8px 7px;min-width:0}
+ .summary h2{font-size:11px;margin-bottom:7px}
+ .summary-row{padding-bottom:5px;margin-bottom:5px;font-size:8px;overflow-wrap:anywhere}
+ .summary-row small{font-size:6px;letter-spacing:.2px}
+ .summary-row strong{font-size:8px;overflow-wrap:anywhere}
  .section{margin-bottom:9px}
  .section h2{font-size:10px;margin-bottom:3px;padding-bottom:3px}
  .section h2 .num{font-size:12px}
  .clause{font-size:9px;gap:6px;padding:1px 0}
- .clause strong{min-width:120px}
+ .clause strong{min-width:0}
  .notice{font-size:8px;margin-top:8px;padding:6px 0}
  .footer{margin-top:8px;padding-top:5px;font-size:7px}
 }
-@media(max-width:360px){.clause{display:block}.clause strong{display:block;min-width:0}.clause span{display:block}}
+@media(max-width:360px){.layout{grid-template-columns:minmax(0,1fr) minmax(104px,39%);gap:6px}.clause{display:block}.clause strong{display:block;min-width:0}.clause span{display:block}.summary{padding:7px 6px}.summary h2{font-size:10px}.summary-row,.summary-row strong{font-size:7px}}
 @media print{
  body{background:#fff;padding:0}
  .actions,#message{display:none!important}
@@ -103,10 +103,8 @@ h1{font-size:19px;line-height:1.15;margin:0 0 5px;color:#202033}
 <p class="intro">Policy and vehicle details recorded against your GoShorty account.</p>
 <div class="layout">
  <div class="sections">
-  <section class="section"><h2><span class="num">1.</span> Vehicle details</h2>
-   <p class="clause"><strong>1a) Registration mark of vehicle</strong><span id="registration">—</span></p>
-   <p class="clause"><strong>1b) Vehicle information</strong><span id="vehicleInformation">—</span></p>
-  </section>
+  <section class="section"><h2><span class="num">1a.</span> Registration mark of vehicle</h2><p class="clause" id="registration">—</p></section>
+  <section class="section"><h2><span class="num">1b.</span> Vehicle information</h2><p class="clause" id="vehicleInformation">—</p></section>
   <section class="section"><h2><span class="num">2.</span> Name of policyholder</h2><p class="clause" id="customerName">—</p></section>
   <section class="section"><h2><span class="num">3.</span> Effective date of commencement of insurance</h2><p class="clause" id="coverStart">—</p></section>
   <section class="section"><h2><span class="num">4.</span> Date of expiry of insurance</h2><p class="clause" id="coverEnd">—</p></section>

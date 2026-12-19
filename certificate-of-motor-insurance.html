@@ -9,36 +9,30 @@
 <script src="assets/js/config.js"></script>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#eef1f5;font-family:Arial,Helvetica,sans-serif;color:#253448;padding:25px}
-.actions{max-width:900px;margin:0 auto 18px;display:flex;justify-content:flex-end;gap:10px}
-button{border:0;border-radius:6px;padding:13px 19px;background:#e87522;color:white;font-weight:bold;cursor:pointer}
-.document{max-width:850px;margin:auto;background:white;padding:55px;box-shadow:0 3px 20px #00000012}
-.header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:4px solid #e87522;padding-bottom:22px;margin-bottom:28px}
-.logo{font-size:32px;font-weight:800;color:#26374a}
-.logo span{color:#e87522}
-.tagline{font-size:11px;color:#77818e;letter-spacing:1px;margin-top:5px}
-.doc-type{text-align:right;font-size:12px;line-height:1.7;color:#687586}
-h1{font-size:25px;margin:0 0 12px}
-.intro{font-size:13px;line-height:1.7;color:#647184;margin-bottom:25px}
-.section{margin-top:23px;break-inside:avoid}
-.section h2{font-size:12px;background:#26374a;color:white;padding:11px 13px;margin:0;text-transform:uppercase;letter-spacing:.6px}
-.grid{display:grid;grid-template-columns:1fr 1fr;border-left:1px solid #dce2e9;border-top:1px solid #dce2e9}
-.field{padding:13px;border-right:1px solid #dce2e9;border-bottom:1px solid #dce2e9;min-height:63px;overflow-wrap:anywhere}
-.full{grid-column:1/-1}
-.field small{display:block;font-size:10px;color:#83909e;text-transform:uppercase;margin-bottom:7px;letter-spacing:.5px}
-.field strong{font-size:13px;color:#26374a;font-weight:600}
-.notice{margin-top:25px;padding:15px;background:#fff6ee;border:1px solid #f1d3bc;color:#75451f;font-size:11px;line-height:1.7}
-.footer{border-top:1px solid #dce2e9;margin-top:35px;padding-top:15px;display:flex;justify-content:space-between;font-size:10px;color:#84909c}
+*{box-sizing:border-box}body{margin:0;padding:24px;background:#eef1f5;color:#182d49;font-family:Arial,Helvetica,sans-serif}
+.actions{max-width:900px;margin:0 auto 16px;display:flex;justify-content:space-between;gap:10px}
+button{border:0;border-radius:4px;padding:11px 18px;background:#0757a6;color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#fff;color:#0757a6;border:1px solid #0757a6}
+.document{max-width:850px;margin:auto;background:#fff;padding:54px 62px;box-shadow:0 2px 18px #13294b12}
+.draft-banner{margin:-54px -62px 34px;padding:11px 20px;background:#fff2f0;border-bottom:2px solid #c93434;color:#a51f25;text-align:center;font-size:12px;font-weight:800;letter-spacing:1px}
+.header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:23px;border-bottom:3px solid #0757a6;margin-bottom:28px;gap:18px}
+.allianz-wordmark{font-size:32px;line-height:1;font-weight:800;letter-spacing:-1.5px;color:#0757a6}.brand-note{margin-top:7px;font-size:9px;letter-spacing:1.1px;color:#68798e}
+.doc-type{text-align:right;color:#52647a;font-size:11px;line-height:1.7}.doc-type strong{display:block;color:#0757a6;font-size:15px}
+h1{font-size:27px;line-height:1.2;margin:0 0 10px;color:#12345a;font-weight:700}.intro{font-size:13px;line-height:1.7;color:#586a80;margin:0 0 28px;max-width:700px}
+.section{margin-top:27px;break-inside:avoid}.section h2{font-size:13px;letter-spacing:.25px;color:#0757a6;font-weight:700;margin:0 0 13px;padding:0 0 8px;border-bottom:1px solid #a9bfd5}
+.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:34px;row-gap:15px}.field{min-height:43px;overflow-wrap:anywhere;padding:0 0 9px;border-bottom:1px solid #e1e7ee}.field.full{grid-column:1/-1}
+.field small{display:block;font-size:9px;color:#697b90;text-transform:uppercase;margin-bottom:5px;letter-spacing:.75px}.field strong{font-size:13px;color:#1b304a;font-weight:600}
+.notice{margin-top:31px;padding:15px 0;border-top:1px solid #9bb1c8;border-bottom:1px solid #9bb1c8;color:#4d6077;font-size:11px;line-height:1.7}.notice strong{color:#0757a6}
+.footer{border-top:1px solid #cbd5e0;margin-top:35px;padding-top:13px;display:flex;justify-content:space-between;gap:12px;font-size:10px;color:#718197}
 #message{max-width:850px;margin:20px auto;text-align:center;color:#a33}
-@media(max-width:650px){body{padding:10px}.document{padding:22px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.header{gap:12px}.logo{font-size:25px}}
-@media print{body{background:white;padding:0}.actions,#message{display:none!important}.document{box-shadow:none;padding:25px;max-width:none}}
+@media(max-width:650px){body{padding:10px}.document{padding:25px 20px}.draft-banner{margin:-25px -20px 25px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.header{gap:10px}.allianz-wordmark{font-size:27px}.doc-type{font-size:10px}.actions button{padding:10px 12px;font-size:11px}}
+@media print{body{background:#fff;padding:0}.actions,#message{display:none!important}.document{box-shadow:none;padding:25px 35px;max-width:none}.draft-banner{margin:-25px -35px 25px}}
 </style>
 </head>
 
 <body>
 
 <div class="actions">
+<button class="secondary" onclick="if(history.length>1){history.back()}else{location.href='documents.html'}">← Back to documents</button>
 <button onclick="window.print()">Print document</button>
 <button onclick="downloadDocument()">Download Document</button>
 </div>
@@ -47,10 +41,11 @@ h1{font-size:25px;margin:0 0 12px}
 
 <main class="document" id="document" style="display:none">
 
+<div class="draft-banner">DRAFT MOCK-UP ONLY · NOT A VALID CERTIFICATE · NOT ISSUED BY ALLIANZ</div>
 <header class="header">
 <div>
-<div class="logo">Go<span>Shorty</span></div>
-<div class="tagline">TEMPORARY MOTOR INSURANCE</div>
+<div class="allianz-wordmark">ALLIANZ</div>
+<div class="brand-note">VISUAL DESIGN REFERENCE ONLY</div>
 </div>
 <div class="doc-type">
 CUSTOMER POLICY DOCUMENT<br>
@@ -61,8 +56,7 @@ CUSTOMER POLICY DOCUMENT<br>
 
 <h1>Certificate of Motor Insurance</h1>
 <p class="intro">
-This document displays the policy and vehicle information recorded against
-your GoShorty order.
+Illustrative layout showing policy and vehicle information recorded against the selected GoShorty order. This mock-up has not been approved or issued by an insurer.
 </p>
 
 <section class="section">
@@ -108,15 +102,12 @@ your GoShorty order.
 </section>
 
 <div class="notice">
-<strong>Important information</strong><br>
-This document displays information stored against the selected GoShorty
-order. It must not be treated as proof of insurance unless the insurer or
-authorised underwriting partner has approved and issued the certificate,
-including its required wording and authorisation.
+<strong>Draft design mock-up — not proof of insurance</strong><br>
+This page is an illustrative design only. The ALLIANZ name is shown solely as a visual reference; this document is not issued, approved, endorsed or authorised by Allianz or any insurer. It does not confirm that insurance cover exists or is in force and must not be used as evidence of insurance.
 </div>
 
 <footer class="footer">
-<span>GoShorty – Customer policy document</span>
+<span>GoShorty · Draft design mock-up only</span>
 <span id="footerReference">—</span>
 </footer>
 

@@ -80,14 +80,13 @@
  function renderDocuments(o){
   const host=$("#policy-documents");if(!host)return;
   const docs=[
-   ["Certificate of Motor Insurance","Your individual certificate confirming the insured vehicle and period of cover.",["certificate_url","certificate_file_url","motor_certificate_url"]],
    ["Policy wording","The full terms, conditions, exclusions and obligations of the insurance product.",["policy_wording_url","wording_url"]],
    ["Insurance Product Information Document (IPID)","A summary of the main cover, exclusions, limits and important information.",["ipid_url","product_information_document_url"]]
   ];
-  host.innerHTML=docs.map(([name,desc,keys])=>{
+  host.innerHTML='<article class="document-card"><span class="document-icon">DRAFT</span><h3>Certificate of Motor Insurance</h3><p>Draft certificate populated from your saved policy details. Not issued by an insurer and not valid as proof of insurance.</p><a href="policy-summary.html?policy='+encodeURIComponent(raw(o,"id","policy_id")||"")+'" target="_blank" rel="noopener noreferrer">View draft certificate ↗</a></article>'+docs.map(([name,desc,keys])=>{
    const url=safeUrl(raw(o,...keys));
    return '<article class="document-card"><span class="document-icon">PDF</span><h3>'+esc(name)+'</h3><p>'+esc(desc)+'</p>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View document ↗</a>':'<button type="button" disabled>Not yet available</button>')+'</article>';
-  }).join("")+'<article class="document-card"><span class="document-icon">GS</span><h3>GoShorty policy summary</h3><p>A personalised summary generated from the details saved on your policy record. This is not proof of insurance.</p><a href="policy-summary.html?policy='+encodeURIComponent(raw(o,"id","policy_id")||"")+'" target="_blank" rel="noopener noreferrer">View / print summary ↗</a></article>';
+  }).join("");
  }
  const out=$("#signout");
  if(out)out.addEventListener("click",async()=>{try{if(!sb)sb=client();await sb.auth.signOut();location.href="sign-in.html";}catch(e){alert(e.message);}});

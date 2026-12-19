@@ -12,7 +12,7 @@
   try{
    sb=client();const {data:{session}}=await sb.auth.getSession();
    if(!session){location.replace("sign-in.html");return;}user=session.user;
-   const {data,error}=await sb.from("orders").select("*").eq("customer_email",user.email).order("created_at",{ascending:false});
+   const {data,error}=await sb.from("orders").select("*").eq("user_id",user.id).order("created_at",{ascending:false});
    if(error)throw error;orders=data||[];
    const fullName=raw(user.user_metadata,"full_name","name")||raw(orders[0],"customer_name")||user.email||"";
    if($("#customer-firstname"))$("#customer-firstname").textContent=", "+String(fullName).trim().split(/\s+/)[0];

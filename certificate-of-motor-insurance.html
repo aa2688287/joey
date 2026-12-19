@@ -1,25 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GoShorty | Certificate of Motor Insurance</title>
+<title>Policy Information | Certificate of Motor Insurance</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/config.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:14px;background:#eef1f5;color:#182d49;font-family:Arial,Helvetica,sans-serif}
 .actions{max-width:1080px;margin:0 auto 10px;display:flex;justify-content:space-between;gap:8px}
-button{border:0;border-radius:4px;padding:8px 12px;background:#452080;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
-button.secondary{background:#fff;color:#452080;border:1px solid #452080}
+button{border:0;border-radius:4px;padding:8px 12px;background:#2463a6;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+button.secondary{background:#fff;color:#2463a6;border:1px solid #2463a6}
 .document{max-width:1080px;margin:auto;background:#fff;padding:24px 28px;box-shadow:0 2px 14px #13294b12}
-.draft-banner{margin:-24px -28px 16px;padding:7px 12px;background:#fff5f3;border-bottom:1px solid #d9a09b;color:#96352f;text-align:center;font-size:9px;font-weight:800;letter-spacing:.5px}
-.header{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:14px;gap:12px}
+.header{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:14px;gap:12px;border-bottom:2px solid #07549b}
 .portal-brand{display:inline-flex;flex-direction:column;text-decoration:none;line-height:1}
-.portal-brand-name{font-size:27px;font-weight:800;letter-spacing:-1.5px;color:#191923}
-.brand-dashes{display:flex;gap:2px;margin-top:4px}
-.brand-dashes i{display:block;width:13px;height:3px;border-radius:2px}
-.brand-dashes i:nth-child(1){background:#43c98b}.brand-dashes i:nth-child(2){background:#39c4bb}.brand-dashes i:nth-child(3){background:#32a9dc}.brand-dashes i:nth-child(4){background:#3978d7}.brand-dashes i:nth-child(5){background:#7658c9}.brand-dashes i:nth-child(6){background:#9b50bb}.brand-dashes i:nth-child(7){background:#d45c9b}
+.portal-brand-name{font-size:27px;font-weight:800;letter-spacing:-1px;color:#07549b}
+.brand-caption{font-size:8px;color:#52677e;letter-spacing:1px;margin-top:4px}
 .doc-type{text-align:right;color:#637187;font-size:9px;line-height:1.45}
 .doc-type strong{display:block;color:#26233a;font-size:12px}
 h1{font-size:19px;line-height:1.15;margin:0 0 5px;color:#202033}
@@ -40,7 +38,7 @@ h1{font-size:19px;line-height:1.15;margin:0 0 5px;color:#202033}
 .summary-row strong{display:block;color:#25243a;font-size:10px;font-weight:700}
 .summary-row span{display:block;margin-top:2px}
 .summary-row .subheading{margin-top:5px}
-.notice{margin-top:13px;padding:9px 0;color:#5a6575;font-size:9px;line-height:1.45}
+.notice{margin-top:13px;padding:9px 0;color:#5a6575;font-size:9px;line-height:1.45;border-top:1px solid #d9e1eb}
 .notice strong{color:#2463a6}
 .footer{margin-top:12px;padding-top:7px;display:flex;justify-content:space-between;gap:10px;font-size:8px;color:#788294}
 #message{max-width:1080px;margin:14px auto;text-align:center;color:#a33;font-size:13px}
@@ -49,10 +47,8 @@ h1{font-size:19px;line-height:1.15;margin:0 0 5px;color:#202033}
  .actions{gap:5px;margin-bottom:6px}
  .actions button{padding:7px 9px;font-size:10px}
  .document{padding:13px 12px}
- .draft-banner{margin:-13px -12px 10px;padding:6px 5px;font-size:8px}
  .header{padding-bottom:8px;margin-bottom:10px}
  .portal-brand-name{font-size:23px}
- .brand-dashes i{width:11px;height:2px}
  .doc-type{font-size:8px}
  .doc-type strong{font-size:10px}
  h1{font-size:16px;margin-bottom:4px}
@@ -72,73 +68,166 @@ h1{font-size:19px;line-height:1.15;margin:0 0 5px;color:#202033}
  .notice{font-size:8px;margin-top:8px;padding:6px 0}
  .footer{margin-top:8px;padding-top:5px;font-size:7px}
 }
-@media(max-width:360px){.layout{grid-template-columns:minmax(0,1fr) minmax(104px,39%);gap:6px}.clause{display:block}.clause strong{display:block;min-width:0}.clause span{display:block}.summary{padding:7px 6px}.summary h2{font-size:10px}.summary-row,.summary-row strong{font-size:7px}}
+@media(max-width:360px){
+ .layout{grid-template-columns:minmax(0,1fr) minmax(104px,39%);gap:6px}
+ .clause{display:block}
+ .clause strong{display:block;min-width:0}
+ .clause span{display:block}
+ .summary{padding:7px 6px}
+ .summary h2{font-size:10px}
+ .summary-row,.summary-row strong{font-size:7px}
+}
 @media print{
  body{background:#fff;padding:0}
  .actions,#message{display:none!important}
  .document{box-shadow:none;padding:18px 22px;max-width:none}
- .draft-banner{margin:-18px -22px 14px}
  .layout{grid-template-columns:minmax(0,1fr) 250px}
  .sections,.summary{order:initial}
 }
 </style>
 </head>
 <body>
+
 <div class="actions">
 <button class="secondary" onclick="if(history.length>1){history.back()}else{location.href='documents.html'}">← Back to documents</button>
 <button onclick="window.print()">Print</button>
 <button onclick="downloadDocument()">Download</button>
 </div>
+
 <div id="message">Loading your policy document…</div>
+
 <main class="document" id="document" style="display:none">
-<div class="draft-banner">DRAFT MOCK-UP ONLY · NOT A VALID CERTIFICATE · NOT ISSUED BY AN INSURER</div>
+
 <header class="header">
- <a class="portal-brand" href="index.html" aria-label="GoShorty homepage">
-  <span class="portal-brand-name">GoShorty</span>
-  <span class="brand-dashes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
- </a>
- <div class="doc-type">CUSTOMER POLICY DOCUMENT<strong>Certificate of Motor Insurance</strong><span id="documentDate"></span></div>
+ <div class="portal-brand" aria-label="Insurer information">
+  <span class="portal-brand-name">INSURER</span>
+  <span class="brand-caption">POLICY DOCUMENT</span>
+ </div>
+ <div class="doc-type">CUSTOMER POLICY DOCUMENT
+ <strong>Certificate of Motor Insurance</strong>
+ <span id="documentDate"></span>
+ </div>
 </header>
+
 <h1>Certificate of Motor Insurance</h1>
-<p class="intro">Policy and vehicle details recorded against your GoShorty account.</p>
+<p class="intro">Policy and vehicle details recorded against your customer account.</p>
+
 <div class="layout">
  <div class="sections">
-  <section class="section"><h2><span class="num">1a.</span> Registration mark of vehicle</h2><p class="clause" id="registration">—</p></section>
-  <section class="section"><h2><span class="num">1b.</span> Vehicle information</h2>
+
+  <section class="section">
+   <h2><span class="num">1a.</span> Registration mark of vehicle</h2>
+   <p class="clause" id="registration">—</p>
+  </section>
+
+  <section class="section">
+   <h2><span class="num">1b.</span> Vehicle information</h2>
    <p class="clause"><strong>Year:</strong><span id="vehicleYear">—</span></p>
    <p class="clause"><strong>Colour:</strong><span id="vehicleColour">—</span></p>
    <p class="clause"><strong>Fuel:</strong><span id="vehicleFuel">—</span></p>
   </section>
-  <section class="section"><h2><span class="num">2.</span> Name of policyholder</h2><p class="clause" id="customerName">—</p></section>
-  <section class="section"><h2><span class="num">3.</span> Effective date of commencement of insurance</h2><p class="clause" id="coverStart">—</p></section>
-  <section class="section"><h2><span class="num">4.</span> Date of expiry of insurance</h2><p class="clause" id="coverEnd">—</p></section>
-  <section class="section"><h2><span class="num">5.</span> Persons or classes of persons entitled to drive</h2>
+
+  <section class="section">
+   <h2><span class="num">2.</span> Name of policyholder</h2>
+   <p class="clause" id="customerName">—</p>
+  </section>
+
+  <section class="section">
+   <h2><span class="num">3.</span> Effective date of commencement of insurance</h2>
+   <p class="clause" id="coverStart">—</p>
+  </section>
+
+  <section class="section">
+   <h2><span class="num">4.</span> Date of expiry of insurance</h2>
+   <p class="clause" id="coverEnd">—</p>
+  </section>
+
+  <section class="section">
+   <h2><span class="num">5.</span> Persons or classes of persons entitled to drive</h2>
    <p class="clause"><strong>Policyholder / named driver</strong><span id="driverName">—</span></p>
    <p class="clause"><strong>Date of birth</strong><span id="driverDob">—</span></p>
    <p class="clause"><strong>Driving licence number</strong><span id="driverLicence">—</span></p>
   </section>
-  <section class="section"><h2><span class="num">6.</span> Limitations as to use</h2><p class="clause" id="limitations">Permitted use and applicable restrictions must be confirmed using the insurer-approved policy wording. This mock-up does not establish or extend any permitted use.</p></section>
-  <section class="section"><h2><span class="num">7.</span> Policyholder address</h2><p class="clause" id="customerAddress">—</p></section>
-  <section class="section"><h2><span class="num">8.</span> Customer contact information</h2>
+
+  <section class="section">
+   <h2><span class="num">6.</span> Limitations as to use</h2>
+   <p class="clause" id="limitations">Subject to the applicable policy wording and conditions.</p>
+  </section>
+
+  <section class="section">
+   <h2><span class="num">7.</span> Policyholder address</h2>
+   <p class="clause" id="customerAddress">—</p>
+  </section>
+
+  <section class="section">
+   <h2><span class="num">8.</span> Customer contact information</h2>
    <p class="clause"><strong>Email</strong><span id="customerEmail">—</span></p>
    <p class="clause"><strong>Telephone</strong><span id="customerPhone">—</span></p>
   </section>
+
  </div>
+
  <aside class="summary">
   <h2>Policy Information</h2>
-  <div class="summary-row"><small>Insurer / underwriter</small><strong id="summaryInsurer">To be confirmed — subject to the actual underwriting arrangement and insurer approval.</strong></div>
-  <div class="summary-row"><small>Policy reference</small><strong id="summaryPolicy">—</strong></div>
-  <div class="summary-row"><small>Cover period</small><strong>Commencement</strong><span id="summaryStart">—</span><strong class="subheading">Expiry</strong><span id="summaryEnd">—</span></div>
-  <div class="summary-row"><small>Vehicle insured</small><strong id="summaryVehicle">—</strong><span id="summaryRegistration">—</span></div>
-  <div class="summary-row"><small>Policyholder</small><strong id="summaryHolder">—</strong></div>
-  <div class="summary-row"><small>Cover selection</small><strong id="summaryCover">—</strong></div>
-  <div class="summary-row"><small>Important information</small><span>Exclusions, excesses, permitted drivers and permitted use must be taken from the insurer-approved policy schedule and wording.</span></div>
-  <div class="summary-row"><small>Payment record</small><strong id="summaryPayment">—</strong></div>
+
+  <div class="summary-row">
+   <small>Insurer / underwriter</small>
+   <strong id="summaryInsurer">—</strong>
+  </div>
+
+  <div class="summary-row">
+   <small>Policy reference</small>
+   <strong id="summaryPolicy">—</strong>
+  </div>
+
+  <div class="summary-row">
+   <small>Cover period</small>
+   <strong>Commencement</strong>
+   <span id="summaryStart">—</span>
+   <strong class="subheading">Expiry</strong>
+   <span id="summaryEnd">—</span>
+  </div>
+
+  <div class="summary-row">
+   <small>Vehicle insured</small>
+   <strong id="summaryVehicle">—</strong>
+   <span id="summaryRegistration">—</span>
+  </div>
+
+  <div class="summary-row">
+   <small>Policyholder</small>
+   <strong id="summaryHolder">—</strong>
+  </div>
+
+  <div class="summary-row">
+   <small>Cover selection</small>
+   <strong id="summaryCover">—</strong>
+  </div>
+
+  <div class="summary-row">
+   <small>Important information</small>
+   <span>Refer to the applicable policy schedule and wording for exclusions, excesses and conditions.</span>
+  </div>
+
+  <div class="summary-row">
+   <small>Payment record</small>
+   <strong id="summaryPayment">—</strong>
+  </div>
  </aside>
 </div>
-<div class="notice"><strong>Draft design mock-up — not proof of insurance</strong><br>This is an illustrative GoShorty layout only. Insurer identity, underwriting arrangements, insured persons, cover, permitted use, exclusions and conditions must be verified against the actual insurer-approved policy schedule and wording. This page is not issued or approved by Allianz or any insurer and must not be used as evidence of insurance.</div>
-<footer class="footer"><span>GoShorty · Draft design mock-up only</span><span id="footerReference">—</span></footer>
+
+<div class="notice">
+ <strong>DRAFT MOCK-UP ONLY</strong><br>
+ This document is an illustrative layout and is not proof of insurance or evidence of cover. Insurer identity, underwriting arrangements, insured persons, cover, permitted use, exclusions and conditions must be verified against the authorised insurer-issued policy schedule and wording.
+</div>
+
+<footer class="footer">
+ <span>Customer policy information</span>
+ <span id="footerReference">—</span>
+</footer>
+
 </main>
+
 <script>
 const CONFIG = window.GOSHORTY_CONFIG || {};
 
@@ -213,55 +302,56 @@ async function loadDocument() {
     const o = data;
 
     const policyRef = valueFrom(o, "policy_number", "order_reference", "id");
-    put("policyReference", policyRef);
     put("summaryPolicy", policyRef);
-    put("orderReference", valueFrom(o, "order_reference"));
+
     const startDate = dateValue(valueFrom(o, "cover_start", "created_at"));
     put("coverStart", startDate);
     put("summaryStart", startDate);
+
     const endDate = dateValue(valueFrom(o, "cover_end"));
     put("coverEnd", endDate);
     put("summaryEnd", endDate);
-    put("policyStatus", valueFrom(o, "policy_status", "status", "payment_status"));
-    put("insurancePlan", valueFrom(o, "plan"));
+
     const customerName = valueFrom(o, "customer_name", "full_name", "name");
     put("customerName", customerName);
     put("driverName", customerName);
     put("summaryHolder", customerName);
+
     put("customerEmail", valueFrom(o, "customer_email"));
     put("customerPhone", valueFrom(o, "customer_phone", "phone"));
-    put("driverDob", dateValue(valueFrom(o, "driver_date_of_birth", "date_of_birth"))); 
+    put("driverDob", dateValue(valueFrom(o, "driver_date_of_birth", "date_of_birth")));
     put("driverLicence", valueFrom(o, "driving_license_number", "driving_licence_number"));
     put("customerAddress", valueFrom(o, "customer_address", "address"));
+
     const registration = valueFrom(o, "vehicle_registration", "registration", "registration_number");
     put("registration", registration);
     put("summaryRegistration", registration);
+
     const make = valueFrom(o, "vehicle_make", "make");
-    put("vehicleMake", make);
     const model = valueFrom(o, "vehicle_model", "model");
-    put("vehicleModel", model);
     const vehicleDescription = [make, model].filter(Boolean).join(" ").toUpperCase();
+
     put("vehicleYear", valueFrom(o, "vehicle_year", "year") || "Not recorded");
     put("vehicleColour", valueFrom(o, "vehicle_colour", "vehicle_color", "colour") || "Not recorded");
     put("vehicleFuel", valueFrom(o, "fuel_type") || "Not recorded");
     put("summaryVehicle", vehicleDescription || "Not recorded");
-    const vehicleValue = valueFrom(o, "vehicle_value");
-    put("vehicleValue", vehicleValue === "" ? "Not provided" : new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 2 }).format(Number(vehicleValue)));
-    const coverPlan = valueFrom(o, "plan", "cover_type");
-    put("coverType", coverPlan);
-    put("summaryCover", coverPlan);
-    const paidAmount = Number(valueFrom(o, "amount_pence")) / 100;
-    const amountText = Number.isFinite(paidAmount) && paidAmount > 0 ? new Intl.NumberFormat("en-GB", {style:"currency",currency:"GBP"}).format(paidAmount) : "Amount not recorded";
-    const payment = valueFrom(o, "payment_status");
-    put("paymentStatus", payment);
-    put("summaryPayment", amountText + (payment.toLowerCase() === "paid" ? " · PAID" : payment ? " · " + payment.toUpperCase() : ""));
-    put("underwriter", valueFrom(o, "underwriter", "insurer") || "Not supplied in the policy record");
 
-    document.getElementById("documentDate").textContent =
-      "Prepared " + new Date().toLocaleDateString("en-GB");
+    put("summaryCover", valueFrom(o, "plan", "cover_type"));
+
+    const paidAmount = Number(valueFrom(o, "amount_pence")) / 100;
+    const amountText = Number.isFinite(paidAmount) && paidAmount > 0
+      ? new Intl.NumberFormat("en-GB", {style:"currency",currency:"GBP"}).format(paidAmount)
+      : "Amount not recorded";
+
+    const payment = String(valueFrom(o, "payment_status") || "");
+    put("summaryPayment", amountText + (payment.toLowerCase() === "paid" ? " · PAID" : payment ? " · " + payment.toUpperCase() : ""));
+
+    put("summaryInsurer", valueFrom(o, "underwriter", "insurer") || "Not recorded");
+
+    put("documentDate", "Prepared " + new Date().toLocaleDateString("en-GB"));
 
     document.getElementById("footerReference").textContent =
-      "Reference: " + valueFrom(o, "order_reference", "id");
+      "Reference: " + policyRef;
 
     document.getElementById("document").style.display = "block";
     document.getElementById("message").style.display = "none";
@@ -282,8 +372,12 @@ function downloadDocument() {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GoShorty Certificate of Motor Insurance</title>
-<style>${styles}</style>
+<title>Customer Policy Information</title>
+<style>
+${styles}
+body{background:#fff;padding:14px}
+.document{display:block!important;box-shadow:none;margin:auto}
+</style>
 </head>
 <body>
 ${content}
@@ -294,11 +388,12 @@ ${content}
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "GoShorty-Certificate.html";
+  link.download = "Policy-Information.html";
   document.body.appendChild(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 loadDocument();

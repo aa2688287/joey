@@ -45,6 +45,7 @@
       data.vehicleModel = data.model;
       data.vehicleYear = data.year;
       data.vehicleColour = data.colour;
+      data.vehicleValue = data.vehicle_value;
       data.fuelType = data.fuel_type;
       data.coverStart = new Date(data.cover_start).toISOString();
       const {data:out,error} = await sb.functions.invoke(cfg.CHECKOUT_FUNCTION,{body:data});

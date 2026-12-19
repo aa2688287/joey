@@ -104,7 +104,11 @@ h1{font-size:19px;line-height:1.15;margin:0 0 5px;color:#202033}
 <div class="layout">
  <div class="sections">
   <section class="section"><h2><span class="num">1a.</span> Registration mark of vehicle</h2><p class="clause" id="registration">—</p></section>
-  <section class="section"><h2><span class="num">1b.</span> Vehicle information</h2><p class="clause" id="vehicleInformation">—</p></section>
+  <section class="section"><h2><span class="num">1b.</span> Vehicle information</h2>
+   <p class="clause"><strong>Year:</strong><span id="vehicleYear">—</span></p>
+   <p class="clause"><strong>Colour:</strong><span id="vehicleColour">—</span></p>
+   <p class="clause"><strong>Fuel:</strong><span id="vehicleFuel">—</span></p>
+  </section>
   <section class="section"><h2><span class="num">2.</span> Name of policyholder</h2><p class="clause" id="customerName">—</p></section>
   <section class="section"><h2><span class="num">3.</span> Effective date of commencement of insurance</h2><p class="clause" id="coverStart">—</p></section>
   <section class="section"><h2><span class="num">4.</span> Date of expiry of insurance</h2><p class="clause" id="coverEnd">—</p></section>
@@ -237,10 +241,10 @@ async function loadDocument() {
     const model = valueFrom(o, "vehicle_model", "model");
     put("vehicleModel", model);
     const vehicleDescription = [make, model].filter(Boolean).join(" ").toUpperCase();
-    put("vehicleInformation", [valueFrom(o, "vehicle_year", "year"), valueFrom(o, "vehicle_colour", "vehicle_color", "colour"), valueFrom(o, "fuel_type")].filter(Boolean).join(" · ") || "Not recorded");
+    put("vehicleYear", valueFrom(o, "vehicle_year", "year") || "Not recorded");
+    put("vehicleColour", valueFrom(o, "vehicle_colour", "vehicle_color", "colour") || "Not recorded");
+    put("vehicleFuel", valueFrom(o, "fuel_type") || "Not recorded");
     put("summaryVehicle", vehicleDescription || "Not recorded");
-    put("vehicleYear", valueFrom(o, "vehicle_year", "year"));
-    put("vehicleColour", valueFrom(o, "vehicle_colour", "vehicle_color", "colour"));
     const vehicleValue = valueFrom(o, "vehicle_value");
     put("vehicleValue", vehicleValue === "" ? "Not provided" : new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 2 }).format(Number(vehicleValue)));
     const coverPlan = valueFrom(o, "plan", "cover_type");

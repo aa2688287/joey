@@ -32,6 +32,17 @@
  });
  $("#signout").addEventListener("click",async()=>{await sb.auth.signOut();location.reload();});
  $("#refresh").addEventListener("click",async()=>{try{await load();}catch(e){$("#login-msg").textContent=e.message;}});
+ $("#repair-accounts").addEventListener("click",async()=>{
+  const b=$("#repair-accounts"),msg=$("#repair-msg");
+  b.disabled=true;msg.textContent="Connecting existing customer accounts and sending password setup emails…";
+  try{
+   const result=await api("repair-unlinked-orders");
+   msg.textContent=result.linkedCount+" existing policy record(s) connected to customer accounts. "+((result.warnings||[]).join(" ")||"Password setup emails sent for newly created accounts.");
+   await load();
+  }catch(e){msg.textContent=e.message;}
+  finally{b.disabled=false;}
+ });
+
  $("#search").addEventListener("input",render);
  $("#create-form").addEventListener("submit",async e=>{
   e.preventDefault();const f=e.currentTarget,b=$("#create-btn"),msg=$("#create-msg");b.disabled=true;msg.textContent="Creating policy…";

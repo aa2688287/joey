@@ -231,7 +231,8 @@ async function loadDocument() {
     put("vehicleModel", valueFrom(o, "vehicle_model", "model"));
     put("vehicleYear", valueFrom(o, "vehicle_year", "year"));
     put("vehicleColour", valueFrom(o, "vehicle_colour", "vehicle_color", "colour"));
-    put("vehicleValue", valueFrom(o, "vehicle_value"));
+    const vehicleValue = valueFrom(o, "vehicle_value");
+    put("vehicleValue", vehicleValue === "" ? "Not provided" : new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 2 }).format(Number(vehicleValue)));
     put("coverType", valueFrom(o, "cover_type", "plan"));
     put("paymentStatus", valueFrom(o, "payment_status"));
     put("underwriter", valueFrom(o, "underwriter", "insurer") || "Not supplied in the policy record");

@@ -1,93 +1,942 @@
+
 <!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#11121b">
-<title> Certificate of Motor Insurance | GoShorty</title>
-<link rel="stylesheet" href="assets/css/portal.css">
+<meta name="theme-color" content="#ffffff">
+<title>Certificate of Motor Insurance | GoShorty</title>
+
 <style>
-body{background:#11121b}
-.summary-wrap{width:min(940px,calc(100% - 28px));margin:30px auto 56px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
-.paper{background:#fff;color:#202b3b;padding:clamp(22px,4.5vw,48px);box-shadow:0 18px 55px #0005;font-family:Arial,Helvetica,sans-serif}
-.paper *{box-sizing:border-box}
-.paper-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:16px;border-bottom:2px solid #1b3150}
-.paper-brand{font-size:29px;line-height:1;font-weight:900;letter-spacing:-1.2px;color:#0756a4}
-.brand-caption{font-size:9px;color:#0756a4;font-weight:800;letter-spacing:.45px;margin-top:7px}
-.doc-label{text-align:right;color:#1b3150;font-size:11px;line-height:1.6;font-weight:800;letter-spacing:.6px}
-.doc-label span{display:block;color:#69778a;font-weight:400;letter-spacing:0}
-.draft-banner{margin:15px 0 17px;padding:8px 0;border-top:1px solid #9c2532;border-bottom:1px solid #9c2532;color:#9c2532;text-align:center;font-size:16px;font-weight:900;letter-spacing:1.5px}
-.draft-banner small{display:block;font-size:9px;letter-spacing:.8px;margin-top:4px}
-.paper h1{font-size:23px;line-height:1.2;color:#1b3150;margin:0 0 7px}
-.intro{font-size:10px;color:#69778a;line-height:1.5;margin:0 0 16px}
-.reference-line{display:flex;justify-content:space-between;gap:18px;padding:8px 0;border-top:1px solid #cbd3de;border-bottom:1px solid #cbd3de;font-size:11px}
-.reference-line strong{color:#1b3150}
-.section{margin-top:17px}
-.section h2{font-size:11px;line-height:1.3;color:#1b3150;font-weight:800;margin:0 0 7px;padding:0 0 5px;border-bottom:1px solid #aeb9c8}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px;row-gap:0}
-.field{padding:5px 0 7px;min-width:0}
-.field span{display:block;color:#59677a;font-size:9px;line-height:1.35;font-weight:700;margin-bottom:2px}
-.field strong{display:block;font-size:11px;line-height:1.4;color:#202b3b;font-weight:400;overflow-wrap:anywhere;white-space:pre-wrap}
-.provision{margin-top:15px}
-.provision h2{font-size:11px;color:#1b3150;margin:0 0 5px;padding-bottom:5px;border-bottom:1px solid #aeb9c8}
-.provision p{font-size:10px;line-height:1.5;color:#29384c;margin:0}
-.warning{margin-top:18px;padding:10px 0;border-top:1px solid #9c2532;border-bottom:1px solid #9c2532;color:#8a1d2b;font-size:10px;line-height:1.5;font-weight:700}
-.footer-note{margin-top:15px;padding-top:9px;border-top:1px solid #cbd3de;color:#69778a;font-size:9px;line-height:1.5}
-.state{color:#d8c9f7;font-size:13px;padding:24px;text-align:center}
-@media(max-width:560px){.paper-head{flex-direction:column}.doc-label{text-align:left}.grid{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-direction:column}.reference-line{flex-direction:column;gap:5px}}
-@media print{body{background:#fff!important}.summary-wrap{width:100%;margin:0}.toolbar{display:none}.paper{box-shadow:none;padding:12mm}}
+:root {
+  --navy:#203e6c;
+  --ink:#3f4248;
+  --muted:#666b73;
+  --line:#d8dce2;
+  --blue:#173f7e;
+}
+
+* { box-sizing:border-box; }
+
+html,body {
+  margin:0;
+  min-height:100%;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#eef0f3;
+  color:var(--ink);
+}
+
+.toolbar {
+  width:min(1120px,calc(100% - 24px));
+  margin:18px auto 12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.toolbar a {
+  color:var(--navy);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:700;
+}
+
+.actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.actions button {
+  border:0;
+  border-radius:8px;
+  padding:11px 15px;
+  background:var(--navy);
+  color:#fff;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.actions button.secondary {
+  background:#fff;
+  color:var(--navy);
+  border:1px solid #bdc8d8;
+}
+
+.status {
+  width:min(1120px,calc(100% - 24px));
+  margin:0 auto 12px;
+  color:#596575;
+  font-size:13px;
+}
+
+.viewer {
+  width:min(1120px,calc(100% - 24px));
+  margin:0 auto 30px;
+  background:#fff;
+  border:1px solid #d7dce3;
+  border-radius:10px;
+  overflow:hidden;
+  min-height:70vh;
+  box-shadow:0 8px 28px #172b4614;
+}
+
+#pdfFrame {
+  display:block;
+  width:100%;
+  height:calc(100vh - 150px);
+  min-height:680px;
+  border:0;
+  background:#e7e9ed;
+}
+
+#paper {
+  position:fixed;
+  left:-20000px;
+  top:0;
+  width:794px;
+  min-height:1123px;
+  padding:54px 42px 38px;
+  background:#fff;
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+.paper-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:18px;
+  margin:0 0 72px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#173f7e;
+  font-size:36px;
+  font-weight:900;
+  letter-spacing:-1.5px;
+  line-height:1;
+}
+
+.brand-mark {
+  width:39px;
+  height:39px;
+  border:4px solid #173f7e;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  letter-spacing:-3px;
+  font-weight:900;
+}
+
+.policy-ref-top {
+  font-size:14px;
+  color:var(--navy);
+  text-align:right;
+}
+
+h1 {
+  font-size:39px;
+  line-height:1.12;
+  color:var(--navy);
+  margin:0 0 20px;
+  font-weight:700;
+}
+
+.intro {
+  font-size:15px;
+  line-height:1.45;
+  margin:0 0 28px;
+  color:#3f4248;
+}
+
+.policy-lines {
+  text-align:right;
+  font-size:15px;
+  line-height:1.55;
+  margin:0 0 28px;
+}
+
+.policy-lines strong {
+  color:var(--navy);
+}
+
+.columns {
+  display:grid;
+  grid-template-columns:1.12fr .96fr;
+  gap:20px;
+  align-items:start;
+}
+
+.left { min-width:0; }
+
+.right {
+  border:2px solid #9aabc2;
+  border-radius:12px;
+  padding:22px 18px 20px;
+  min-width:0;
+}
+
+.block {
+  margin:0 0 21px;
+}
+
+.block h2 {
+  font-size:15px;
+  line-height:1.25;
+  color:var(--navy);
+  font-weight:700;
+  margin:0 0 8px;
+}
+
+.block p {
+  font-size:15px;
+  line-height:1.42;
+  margin:0 0 2px;
+  color:#505258;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.block p.strong {
+  font-weight:700;
+  color:#505258;
+}
+
+.right h2 {
+  font-size:16px;
+  color:var(--navy);
+  margin:0 0 20px;
+}
+
+.side-block {
+  margin:0 0 20px;
+}
+
+.side-block h3 {
+  font-size:14px;
+  color:var(--navy);
+  margin:0 0 9px;
+  line-height:1.25;
+}
+
+.side-block p {
+  font-size:14px;
+  line-height:1.42;
+  margin:0 0 5px;
+  color:#55575c;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.attestation {
+  font-size:18px;
+  line-height:1.38;
+  font-weight:700;
+  color:var(--navy);
+  margin:28px 0 0;
+}
+
+.signature {
+  margin-top:60px;
+  width:300px;
+  max-width:100%;
+}
+
+.signature-line {
+  height:1px;
+  background:#555;
+  margin-bottom:14px;
+}
+
+.signature p {
+  font-size:14px;
+  line-height:1.4;
+  margin:0;
+  color:#42464c;
+}
+
+.additional {
+  border-top:2px solid #dedfe2;
+  margin-top:34px;
+  padding-top:22px;
+}
+
+.additional h2 {
+  font-size:17px;
+  color:var(--navy);
+  margin:0 0 18px;
+}
+
+.detail-row {
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  padding:11px 0;
+  border-bottom:1px solid #e1e3e6;
+  font-size:14px;
+}
+
+.detail-row span { color:#777; }
+
+.detail-row strong {
+  text-align:right;
+  color:#42464c;
+  overflow-wrap:anywhere;
+}
+
+.doc-status {
+  font-size:12px!important;
+  color:#555!important;
+}
+
+.loading {
+  padding:45px 20px;
+  text-align:center;
+  color:#526174;
+  font-size:14px;
+}
+
+.error { color:#a12632!important; }
+
+@media(max-width:650px) {
+  .toolbar { align-items:flex-start; }
+  .actions { width:100%; }
+  .actions button { flex:1; }
+  .viewer { min-height:65vh; }
+  #pdfFrame { height:70vh; min-height:520px; }
+}
+
+@media print {
+  html,body { background:#fff; }
+  #paper {
+    position:static;
+    left:auto;
+    top:auto;
+    width:100%;
+    min-height:0;
+    padding:12mm;
+    display:block;
+  }
+  .toolbar,.status,.viewer {
+    display:none!important;
+  }
+}
 </style>
 </head>
-<body class="portal-page">
-<main class="summary-wrap">
-<div class="toolbar">
-<a class="back-link" id="cert-back" href="documents.html">← Back to policy documents</a>
-<button class="primary-button" type="button" onclick="window.print()">Print / Save as PDF</button>
-</div>
-<article class="paper" id="paper"><div class="state" id="state">Loading your draft certificate…</div></article>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/config.js"></script>
-<script>
-(()=> {
- const $=s=>document.querySelector(s),cfg=window.GOSHORTY_CONFIG||{};
- const esc=v=>String(v??"Not recorded").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const get=(o,...ks)=>{for(const k of ks)if(o&&o[k]!==null&&o[k]!==undefined&&o[k]!=="")return o[k];return "Not recorded";};
- const fmt=v=>{if(!v||v==="Not recorded")return v;const d=new Date(v);return Number.isNaN(d.getTime())?v:d.toLocaleString("en-GB",{day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});};
- const dateOnly=v=>{if(!v||v==="Not recorded")return v;const d=new Date(String(v).length===10?String(v)+"T12:00:00":v);return Number.isNaN(d.getTime())?v:d.toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric"});};
- const field=(label,value)=>'<div class="field"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>';
- const section=(title,items)=>'<section class="section"><h2>'+esc(title)+'</h2><div class="grid">'+items.map(x=>field(x[0],x[1])).join("")+'</div></section>';
- async function run(){
-  try{
-   if(!window.supabase||!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY)throw Error("The customer portal is not configured.");
-   const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
-   const {data:{session}}=await sb.auth.getSession();
-   if(!session){location.replace("sign-in.html");return;}
-   const id=new URLSearchParams(location.search).get("policy");
-   let q=sb.from("orders").select("*").eq("customer_email",session.user.email);
-   if(id)q=q.eq("id",id);
-   const {data,error}=await q.order("created_at",{ascending:false}).limit(1).maybeSingle();
-   if(error)throw error;
-   if(!data)throw Error("No policy was found for this account.");
-   const o=data;
-   const back=$("#cert-back");
-   if(back)back.href="documents.html?policy="+encodeURIComponent(get(o,"id","policy_id"));
-   $("#paper").innerHTML=
-    '<header class="paper-head"><div><div class="paper-brand">ALLIANZ</div><div class="brand-caption">ISSUED BY ALLIANZ</div></div><div class="doc-label">CERTIFICATE OF MOTOR INSURANCE<span>Customer document · '+esc(new Date().toLocaleDateString("en-GB"))+'</span></div></header>'+
-    '<h1>Certificate of Motor Insurance</h1><p class="intro">Illustrative customer-document mock-up. Policy information below is populated from the GoShorty policy record and requires insurer confirmation.</p>'+
-    '<div class="reference-line"><span><strong>Policy reference:</strong> '+esc(get(o,"order_reference","policy_number","reference","id"))+'</span><span><strong>Cover:</strong> Fully comprehensive (as recorded)</span></div>'+
-    section("1. Description of vehicle",[["Registration mark",get(o,"vehicle_registration","registration","car_registration")],["Make and model",[get(o,"vehicle_make","make"),get(o,"vehicle_model","model")].filter(x=>x!=="Not recorded").join(" ")||"Not recorded"],["Year",get(o,"vehicle_year","year")],["Colour / fuel type",[get(o,"vehicle_colour","colour"),get(o,"fuel_type")].filter(x=>x!=="Not recorded").join(" / ")||"Not recorded"]])+
-    section("2. Name and address of policyholder",[["Policyholder",get(o,"customer_name","full_name")],["Address",get(o,"customer_address","address")],["Email",get(o,"customer_email","email")],["Telephone",get(o,"customer_phone","phone")]])+
-    section("3. Effective date of commencement of insurance",[["Commencement",fmt(get(o,"cover_start","start_date"))],["Policy duration",get(o,"plan","cover_option")]])+
-    section("4. Date of expiry of insurance",[["Expiry",fmt(get(o,"cover_end","end_date","policy_end","expiry_date","expires_at"))],["Policy reference",get(o,"order_reference","policy_number","reference","id")]])+
-    section("5. Persons or classes of persons entitled to drive",[["Driver entitlement","Pending insurer-approved wording"],["Driving licence number",get(o,"driving_license_number","licence_number")],["Date of birth",dateOnly(get(o,"driver_date_of_birth","date_of_birth","dob"))]])+
-    section("6. Limitations as to use",[["Permitted use","Pending insurer-approved wording"],["Cover level","Fully comprehensive (as recorded)"],["Recorded policy status",get(o,"status")],["Recorded payment status",get(o,"payment_status")]])+
 
+<body>
+
+<div class="toolbar">
+  <a id="certBack" href="documents.html">
+    ← Back to policy documents
+  </a>
+
+  <div class="actions">
+    <button class="secondary" id="openPdf" type="button" disabled>
+      Open PDF
+    </button>
+
+    <button id="downloadPdf" type="button" disabled>
+      Download PDF
+    </button>
+  </div>
+</div>
+
+<div class="status" id="status" role="status">
+  Loading your policy document…
+</div>
+
+<div class="viewer" id="viewer">
+  <div class="loading">Preparing your PDF document…</div>
+  <iframe id="pdfFrame"
+    title="Certificate of Motor Insurance PDF"
+    hidden>
+  </iframe>
+</div>
+
+<article id="paper" aria-hidden="true"></article>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="assets/js/config.js"></script>
+
+<script>
+(()=>{
+'use strict';
+
+const $=s=>document.querySelector(s);
+const cfg=window.GOSHORTY_CONFIG||{};
+
+let pdfUrl=null;
+let pdfBlob=null;
+let currentPolicy=null;
+
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;',
+ '<':'&lt;',
+ '>':'&gt;',
+ '"':'&quot;',
+ "'":'&#39;'
+}[c]));
+
+const val=(o,...keys)=>{
+ for(const k of keys){
+  const v=o?.[k];
+  if(v!==undefined&&v!==null&&String(v).trim()!==''){
+   return v;
   }
  }
- run();
+ return 'Not recorded';
+};
+
+const isMissing=v=>
+ v==='Not recorded'||v===null||v===undefined||v==='';
+
+const fmtDate=v=>{
+ if(isMissing(v))return 'Not recorded';
+
+ const d=new Date(v);
+
+ if(Number.isNaN(d.getTime()))return String(v);
+
+ return d.toLocaleString('en-GB',{
+  day:'2-digit',
+  month:'long',
+  year:'numeric',
+  hour:'2-digit',
+  minute:'2-digit',
+  hour12:false
+ });
+};
+
+const dateOnly=v=>{
+ if(isMissing(v))return 'Not recorded';
+
+ const s=String(v);
+
+ const d=new Date(
+  /^\d{4}-\d{2}-\d{2}$/.test(s)
+   ?s+'T12:00:00'
+   :s
+ );
+
+ return Number.isNaN(d.getTime())
+  ?s
+  :d.toLocaleDateString('en-GB',{
+    day:'2-digit',
+    month:'long',
+    year:'numeric'
+   });
+};
+
+const money=(amount,currency='GBP')=>{
+ if(isMissing(amount))return 'Not recorded';
+
+ const n=Number(amount);
+
+ if(!Number.isFinite(n))return String(amount);
+
+ return new Intl.NumberFormat('en-GB',{
+  style:'currency',
+  currency
+ }).format(n>9999?n/100:n);
+};
+
+const line=(label,value)=>
+ `<div class="detail-row">
+  <span>${esc(label)}</span>
+  <strong>${esc(value)}</strong>
+ </div>`;
+
+const block=(heading,html)=>
+ `<section class="block">
+  <h2>${esc(heading)}</h2>${html}
+ </section>`;
+
+const p=(value,cls='')=>
+ `<p class="${cls}">${esc(value)}</p>`;
+
+const side=(heading,html)=>
+ `<section class="side-block">
+  <h3>${esc(heading)}</h3>${html}
+ </section>`;
+
+function authorised(o){
+ const explicit=[
+  o.insurer_authorised,
+  o.certificate_authorised,
+  o.insurer_approved,
+  o.certificate_approved
+ ];
+
+ if(explicit.some(v=>
+  v===true||String(v).toLowerCase()==='true'
+ ))return true;
+
+ const status=String(
+  val(o,'certificate_status','document_status','insurer_status')
+ ).toLowerCase();
+
+ return [
+  'authorised',
+  'authorized',
+  'approved',
+  'issued'
+ ].includes(status);
+}
+
+function buildDocument(o){
+
+ const ref=val(
+  o,'order_reference','policy_number',
+  'policy_reference','reference','id'
+ );
+
+ const reg=val(
+  o,'vehicle_registration','registration',
+  'car_registration'
+ );
+
+ const make=val(o,'vehicle_make','make');
+ const model=val(o,'vehicle_model','model');
+
+ const vehicle=[
+  make,
+  model
+ ].filter(x=>!isMissing(x)).join(' ')||'Not recorded';
+
+ const name=val(
+  o,'customer_name','full_name','policyholder_name'
+ );
+
+ const start=val(
+  o,'cover_start','start_date','policy_start','starts_at'
+ );
+
+ const end=val(
+  o,'cover_end','end_date','policy_end',
+  'expiry_date','expires_at'
+ );
+
+ const approved=authorised(o);
+
+ const docStatus=approved
+  ?'Insurer authorisation recorded'
+  :'Draft customer copy — awaiting insurer authorisation';
+
+ const cover=val(
+  o,'plan','cover_option','cover_duration','cover_type'
+ );
+
+ const currency=val(o,'currency')==='Not recorded'
+  ?'GBP'
+  :String(o.currency).toUpperCase();
+
+ const paymentStatus=val(o,'payment_status','status');
+
+ const hasPence=
+  o.amount_pence!==undefined&&
+  o.amount_pence!==null&&
+  o.amount_pence!=='';
+
+ const amount=val(
+  o,'amount_pence','amount_paid','amount','price'
+ );
+
+ const paymentAmount=amount==='Not recorded'
+  ?'Not recorded'
+  :money(hasPence?Number(amount)/100:amount,currency);
+
+ $('#paper').innerHTML=`
+
+ <header class="paper-top">
+
+  <div class="brand" aria-label="Allianz">
+   <span>Allianz</span>
+   <span class="brand-mark">Ⅲ</span>
+  </div>
+
+  <div class="policy-ref-top">
+   Policy reference: <strong>${esc(ref)}</strong>
+  </div>
+
+ </header>
+
+ <h1>Certificate of Motor Insurance</h1>
+
+ <p class="intro">
+ For the full details of your insurance, please refer to the
+ insurer-approved policy documentation.
+ </p>
+
+ <div class="policy-lines">
+ Policy number: <strong>${esc(ref)}</strong><br>
+ Proposed underwriter: <strong>Allianz</strong>
+ </div>
+
+ <div class="columns">
+
+  <div class="left">
+
+   ${block(
+    '1 a) Registration mark of the vehicle',
+    p(reg,'strong')+p(vehicle)
+   )}
+
+   ${block(
+    '1 b) Vehicle information',
+    p('Year: '+val(o,'vehicle_year','year'))+
+    p('Colour: '+val(o,'vehicle_colour','colour'))+
+    p('Fuel: '+val(o,'fuel_type','vehicle_fuel'))
+   )}
+
+   ${block(
+    '2 Name of policyholder',
+    p(name)
+   )}
+
+   ${block(
+    '3 Effective date of commencement of insurance',
+    p(fmtDate(start))
+   )}
+
+   ${block(
+    '4 Date of expiry of insurance',
+    p(fmtDate(end))
+   )}
+
+   ${block(
+    '5 Persons or classes of persons entitled to drive',
+    p(name)+
+    p('')+
+    p('Date of birth: '+
+     dateOnly(val(o,'driver_date_of_birth','date_of_birth','dob'))
+    )+
+    p('Driving licence: '+
+     val(o,'driving_license_number','driving_licence','licence_number')
+    )
+   )}
+
+   ${block(
+    '6 Limitations as to use',
+    p(val(o,'permitted_use','permitted_use_text','use_restrictions'))
+   )}
+
+   ${block(
+    'Policyholder address',
+    p(val(o,'customer_address','address','policyholder_address'))
+   )}
+
+   ${block(
+    'Customer contact information',
+    p(val(o,'customer_email','email'))+
+    p(val(o,'customer_phone','phone'))
+   )}
+
+   <p class="attestation">
+   I hereby certify that the policy to which this certificate
+   relates satisfies the requirements of the relevant law
+   applicable in Great Britain, Northern Ireland, The Isle of Man,
+   The Islands of Alderney, Guernsey and Jersey.
+   </p>
+
+   <div class="signature">
+    <div class="signature-line"></div>
+    <p>Henry Topham</p>
+    <p>Managing Director-Retail</p>
+   </div>
+
+  </div>
+
+  <aside class="right">
+
+   <h2>POLICY INFORMATION</h2>
+
+   ${side(
+    'Insurer / underwriter',
+    p('Allianz, subject to confirmation of the actual underwriting arrangement and insurer approval.')
+   )}
+
+   ${side(
+    'Policy reference',
+    p(ref)
+   )}
+
+   ${side(
+    'Cover period',
+    p('Commencement: '+fmtDate(start))+
+    p('Expiry: '+fmtDate(end))
+   )}
+
+   ${side(
+    'Vehicle insured',
+    p(vehicle)+
+    p('Registration: '+reg)
+   )}
+
+   ${side(
+    'Policyholder',
+    p(name)
+   )}
+
+   ${side(
+    'Cover selection',
+    p(cover)
+   )}
+
+   ${side(
+    'Important information',
+    p('Exclusions, excesses, permitted drivers and permitted use must be taken from the insurer-approved policy schedule and wording.')
+   )}
+
+   ${side(
+    'Payment record',
+    p(paymentStatus)+
+    p(paymentAmount)
+   )}
+
+   ${side(
+    'Document status',
+    p(docStatus,'doc-status')
+   )}
+
+  </aside>
+
+ </div>
+
+ <section class="additional">
+
+  <h2>Additional policy details</h2>
+
+  ${line('Policy reference',ref)}
+
+  ${line('Policyholder',name)}
+
+  ${line('Vehicle registration',reg)}
+
+  ${line(
+   'Date of issue recorded',
+   dateOnly(val(o,'created_at','purchase_date','date_issued'))
+  )}
+
+ </section>
+ `;
+}
+
+async function makePdf(){
+
+ if(!window.html2pdf){
+  throw new Error(
+   'The PDF library did not load. Check the internet connection and reload this page.'
+  );
+ }
+
+ const element=$('#paper');
+
+ const options={
+  margin:0,
+
+  filename:
+   'GoShorty-Certificate-'+
+   String(val(currentPolicy,'order_reference','policy_number','id'))
+   .replace(/[^a-z0-9_-]/gi,'-')+
+   '.pdf',
+
+  image:{
+   type:'jpeg',
+   quality:0.98
+  },
+
+  html2canvas:{
+   scale:2,
+   useCORS:true,
+   backgroundColor:'#ffffff',
+   logging:false
+  },
+
+  jsPDF:{
+   unit:'mm',
+   format:'a4',
+   orientation:'portrait'
+  },
+
+  pagebreak:{
+   mode:['css','legacy']
+  }
+ };
+
+ pdfBlob=await window.html2pdf()
+  .set(options)
+  .from(element)
+  .outputPdf('blob');
+
+ if(pdfUrl){
+  URL.revokeObjectURL(pdfUrl);
+ }
+
+ pdfUrl=URL.createObjectURL(pdfBlob);
+
+ const frame=$('#pdfFrame');
+
+ frame.src=pdfUrl;
+ frame.hidden=false;
+
+ $('#viewer').querySelector('.loading')?.remove();
+
+ $('#openPdf').disabled=false;
+ $('#downloadPdf').disabled=false;
+
+ $('#status').textContent=
+  'Your policy document is ready. Use Open PDF or Download PDF to view or save it.';
+}
+
+function download(){
+
+ if(!pdfUrl)return;
+
+ const a=document.createElement('a');
+
+ a.href=pdfUrl;
+
+ a.download=
+  'GoShorty-Certificate-'+
+  String(val(currentPolicy,'order_reference','policy_number','id'))
+  .replace(/[^a-z0-9_-]/gi,'-')+
+  '.pdf';
+
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+}
+
+async function run(){
+
+ try{
+
+  if(
+   !window.supabase||
+   !cfg.SUPABASE_URL||
+   !cfg.SUPABASE_ANON_KEY
+  ){
+   throw new Error(
+    'Supabase configuration was not found. Check assets/js/config.js.'
+   );
+  }
+
+  const sb=window.supabase.createClient(
+   cfg.SUPABASE_URL,
+   cfg.SUPABASE_ANON_KEY
+  );
+
+  const {
+   data:{session},
+   error:sessionError
+  }=await sb.auth.getSession();
+
+  if(sessionError)throw sessionError;
+
+  if(!session){
+   location.replace('sign-in.html');
+   return;
+  }
+
+  const params=new URLSearchParams(location.search);
+
+  const policyId=
+   params.get('policy')||params.get('id');
+
+  let query=sb
+   .from('orders')
+   .select('*')
+   .eq('customer_email',session.user.email);
+
+  if(policyId){
+   query=query.eq('id',policyId);
+  }
+
+  const {data,error}=await query
+   .order('created_at',{ascending:false})
+   .limit(1)
+   .maybeSingle();
+
+  if(error)throw error;
+
+  if(!data){
+   throw new Error(
+    'No policy was found for this account.'
+   );
+  }
+
+  const paid=[
+   'paid',
+   'complimentary',
+   'succeeded',
+   'complete',
+   'completed'
+  ].includes(
+   String(val(data,'payment_status')).toLowerCase()
+  );
+
+  if(!paid){
+   throw new Error(
+    'This policy does not have a confirmed paid or complimentary payment status.'
+   );
+  }
+
+  currentPolicy=data;
+
+  $('#certBack').href=
+   'documents.html?policy='+
+   encodeURIComponent(val(data,'id','order_reference'));
+
+  buildDocument(data);
+
+  await makePdf();
+
+ }catch(err){
+
+  console.error('Certificate generation error:',err);
+
+  $('#status').textContent=
+   err.message||'The policy document could not be generated.';
+
+  $('#status').classList.add('error');
+
+  $('#viewer').innerHTML=
+   '<div class="loading error">'+
+   esc(err.message||'Unable to load the policy document.')+
+   '</div>';
+
+ }
+}
+
+$('#downloadPdf').addEventListener('click',download);
+
+$('#openPdf').addEventListener('click',()=>{
+ if(pdfUrl){
+  window.open(pdfUrl,'_blank','noopener');
+ }
+});
+
+window.addEventListener('beforeunload',()=>{
+ if(pdfUrl){
+  URL.revokeObjectURL(pdfUrl);
+ }
+});
+
+run();
+
 })();
 </script>
+
 </body>
 </html>

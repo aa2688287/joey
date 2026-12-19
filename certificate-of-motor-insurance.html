@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,112 +6,146 @@
 <title>GoShorty | Certificate of Motor Insurance</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/config.js"></script>
-
 <style>
-*{box-sizing:border-box}body{margin:0;padding:24px;background:#eef1f5;color:#182d49;font-family:Arial,Helvetica,sans-serif}
-.actions{max-width:900px;margin:0 auto 16px;display:flex;justify-content:space-between;gap:10px}
-button{border:0;border-radius:4px;padding:11px 18px;background:#0757a6;color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#fff;color:#0757a6;border:1px solid #0757a6}
-.document{max-width:850px;margin:auto;background:#fff;padding:54px 62px;box-shadow:0 2px 18px #13294b12}
-.draft-banner{margin:-54px -62px 34px;padding:11px 20px;background:#fff2f0;border-bottom:2px solid #c93434;color:#a51f25;text-align:center;font-size:12px;font-weight:800;letter-spacing:1px}
-.header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:23px;border-bottom:3px solid #0757a6;margin-bottom:28px;gap:18px}
-.allianz-wordmark{font-size:32px;line-height:1;font-weight:800;letter-spacing:-1.5px;color:#0757a6}.brand-note{margin-top:7px;font-size:9px;letter-spacing:1.1px;color:#68798e}
-.doc-type{text-align:right;color:#52647a;font-size:11px;line-height:1.7}.doc-type strong{display:block;color:#0757a6;font-size:15px}
-h1{font-size:27px;line-height:1.2;margin:0 0 10px;color:#12345a;font-weight:700}.intro{font-size:13px;line-height:1.7;color:#586a80;margin:0 0 28px;max-width:700px}
-.section{margin-top:27px;break-inside:avoid}.section h2{font-size:13px;letter-spacing:.25px;color:#0757a6;font-weight:700;margin:0 0 13px;padding:0 0 8px;border-bottom:1px solid #a9bfd5}
-.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:34px;row-gap:15px}.field{min-height:43px;overflow-wrap:anywhere;padding:0 0 9px;border-bottom:1px solid #e1e7ee}.field.full{grid-column:1/-1}
-.field small{display:block;font-size:9px;color:#697b90;text-transform:uppercase;margin-bottom:5px;letter-spacing:.75px}.field strong{font-size:13px;color:#1b304a;font-weight:600}
-.notice{margin-top:31px;padding:15px 0;border-top:1px solid #9bb1c8;border-bottom:1px solid #9bb1c8;color:#4d6077;font-size:11px;line-height:1.7}.notice strong{color:#0757a6}
-.footer{border-top:1px solid #cbd5e0;margin-top:35px;padding-top:13px;display:flex;justify-content:space-between;gap:12px;font-size:10px;color:#718197}
-#message{max-width:850px;margin:20px auto;text-align:center;color:#a33}
-@media(max-width:650px){body{padding:10px}.document{padding:25px 20px}.draft-banner{margin:-25px -20px 25px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.header{gap:10px}.allianz-wordmark{font-size:27px}.doc-type{font-size:10px}.actions button{padding:10px 12px;font-size:11px}}
-@media print{body{background:#fff;padding:0}.actions,#message{display:none!important}.document{box-shadow:none;padding:25px 35px;max-width:none}.draft-banner{margin:-25px -35px 25px}}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:#eef1f5;color:#182d49;font-family:Arial,Helvetica,sans-serif}
+.actions{max-width:1040px;margin:0 auto 10px;display:flex;justify-content:space-between;gap:8px}
+button{border:0;border-radius:3px;padding:8px 12px;background:#0757a6;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+button.secondary{background:#fff;color:#0757a6;border:1px solid #0757a6}
+.document{max-width:1040px;margin:auto;background:#fff;padding:25px 30px;box-shadow:0 2px 14px #13294b12}
+.draft-banner{margin:-25px -30px 18px;padding:7px 12px;background:#fff2f0;border-bottom:1px solid #c93434;color:#a51f25;text-align:center;font-size:9px;font-weight:800;letter-spacing:.7px}
+.header{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:2px solid #0757a6;margin-bottom:15px;gap:12px}
+.allianz-wordmark{font-size:25px;line-height:1;font-weight:800;letter-spacing:-1.2px;color:#0757a6}
+.brand-note{margin-top:4px;font-size:7px;letter-spacing:.8px;color:#68798e}
+.doc-type{text-align:right;color:#52647a;font-size:9px;line-height:1.45}
+.doc-type strong{display:block;color:#0757a6;font-size:12px}
+h1{font-size:19px;line-height:1.15;margin:0 0 5px;color:#12345a}
+.intro{font-size:10px;line-height:1.45;color:#586a80;margin:0 0 14px;max-width:720px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:24px;align-items:start}
+.sections{min-width:0}
+.section{margin:0 0 12px;break-inside:avoid}
+.section h2{display:flex;align-items:baseline;gap:8px;font-size:11px;color:#0757a6;font-weight:700;margin:0 0 6px;padding:0 0 4px;border-bottom:1px solid #b7c8d9}
+.section h2 .num{font-size:14px;min-width:13px;color:#0757a6}
+.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;row-gap:6px}
+.field{min-width:0;overflow-wrap:anywhere;padding:0 0 4px}
+.field.full{grid-column:1/-1}
+.field small{display:block;font-size:8px;color:#697b90;text-transform:uppercase;margin-bottom:2px;letter-spacing:.45px}
+.field strong{font-size:10px;color:#1b304a;font-weight:600;line-height:1.3}
+.summary{background:#f5f8fb;border-left:2px solid #0757a6;padding:12px 13px}
+.summary h2{font-size:12px;color:#0757a6;margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid #c8d5e2}
+.summary-row{padding:0 0 8px;margin:0 0 8px;border-bottom:1px solid #dce4ec}
+.summary-row:last-child{margin-bottom:0;border-bottom:0}
+.summary-row small{display:block;color:#6a7a8e;font-size:8px;text-transform:uppercase;letter-spacing:.45px;margin-bottom:3px}
+.summary-row strong{display:block;color:#1b304a;font-size:10px;overflow-wrap:anywhere;line-height:1.3}
+.notice{margin-top:13px;padding:9px 0;border-top:1px solid #9bb1c8;border-bottom:1px solid #9bb1c8;color:#4d6077;font-size:9px;line-height:1.45}
+.notice strong{color:#0757a6}
+.footer{margin-top:12px;padding-top:7px;border-top:1px solid #cbd5e0;display:flex;justify-content:space-between;gap:10px;font-size:8px;color:#718197}
+#message{max-width:1040px;margin:14px auto;text-align:center;color:#a33;font-size:13px}
+@media(max-width:650px){
+ body{padding:6px}
+ .actions{gap:5px;margin-bottom:6px}
+ .actions button{padding:7px 8px;font-size:10px}
+ .document{padding:14px 12px}
+ .draft-banner{margin:-14px -12px 11px;padding:6px 5px;font-size:8px;letter-spacing:.3px}
+ .header{padding-bottom:8px;margin-bottom:9px}
+ .allianz-wordmark{font-size:21px}
+ .brand-note{font-size:6px}
+ .doc-type{font-size:8px}
+ .doc-type strong{font-size:10px}
+ h1{font-size:16px;margin-bottom:4px}
+ .intro{font-size:9px;line-height:1.35;margin-bottom:10px}
+ .layout{grid-template-columns:1fr;gap:10px}
+ .summary{grid-row:1;padding:9px 10px}
+ .summary h2{font-size:11px;margin-bottom:7px;padding-bottom:5px}
+ .summary-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+ .summary-row{padding-bottom:5px;margin-bottom:5px}
+ .summary-row small{font-size:7px;margin-bottom:2px}
+ .summary-row strong{font-size:9px}
+ .section{margin-bottom:9px}
+ .section h2{font-size:10px;margin-bottom:4px;padding-bottom:3px}
+ .section h2 .num{font-size:12px}
+ .grid{column-gap:12px;row-gap:4px}
+ .field{padding-bottom:2px}
+ .field small{font-size:7px;margin-bottom:1px}
+ .field strong{font-size:9px}
+ .notice{font-size:8px;margin-top:8px;padding:6px 0}
+ .footer{margin-top:8px;padding-top:5px;font-size:7px}
+}
+@media(max-width:360px){.grid,.summary-grid{grid-template-columns:1fr 1fr}.actions button{font-size:9px;padding:6px}}
+@media print{
+ body{background:#fff;padding:0}
+ .actions,#message{display:none!important}
+ .document{box-shadow:none;padding:18px 22px;max-width:none}
+ .draft-banner{margin:-18px -22px 14px}
+ .layout{grid-template-columns:minmax(0,1fr) 220px}
+ .summary{grid-row:auto}
+}
 </style>
 </head>
-
 <body>
-
 <div class="actions">
 <button class="secondary" onclick="if(history.length>1){history.back()}else{location.href='documents.html'}">← Back to documents</button>
-<button onclick="window.print()">Print document</button>
-<button onclick="downloadDocument()">Download Document</button>
+<button onclick="window.print()">Print</button>
+<button onclick="downloadDocument()">Download</button>
 </div>
-
 <div id="message">Loading your policy document…</div>
-
 <main class="document" id="document" style="display:none">
-
 <div class="draft-banner">DRAFT MOCK-UP ONLY · NOT A VALID CERTIFICATE · NOT ISSUED BY ALLIANZ</div>
 <header class="header">
-<div>
-<div class="allianz-wordmark">ALLIANZ</div>
-<div class="brand-note">VISUAL DESIGN REFERENCE ONLY</div>
-</div>
-<div class="doc-type">
-CUSTOMER POLICY DOCUMENT<br>
-<strong>Certificate of Motor Insurance</strong><br>
-<span id="documentDate"></span>
-</div>
+ <div><div class="allianz-wordmark">ALLIANZ</div><div class="brand-note">VISUAL DESIGN REFERENCE ONLY</div></div>
+ <div class="doc-type">CUSTOMER POLICY DOCUMENT<strong>Certificate of Motor Insurance</strong><span id="documentDate"></span></div>
 </header>
-
 <h1>Certificate of Motor Insurance</h1>
-<p class="intro">
-Illustrative layout showing policy and vehicle information recorded against the selected GoShorty order. This mock-up has not been approved or issued by an insurer.
-</p>
-
-<section class="section">
-<h2>Policy information</h2>
-<div class="grid">
-<div class="field"><small>Policy reference</small><strong id="policyReference">—</strong></div>
-<div class="field"><small>Order reference</small><strong id="orderReference">—</strong></div>
-<div class="field"><small>Cover start</small><strong id="coverStart">—</strong></div>
-<div class="field"><small>Cover end</small><strong id="coverEnd">—</strong></div>
-<div class="field"><small>Policy status</small><strong id="policyStatus">—</strong></div>
-<div class="field"><small>Insurance plan</small><strong id="insurancePlan">—</strong></div>
+<p class="intro">Illustrative layout showing policy and vehicle information recorded against the selected GoShorty order. This mock-up has not been approved or issued by an insurer.</p>
+<div class="layout">
+ <div class="sections">
+  <section class="section"><h2><span class="num">1.</span> Policyholder details</h2><div class="grid">
+   <div class="field"><small>Full name</small><strong id="customerName">—</strong></div>
+   <div class="field"><small>Email address</small><strong id="customerEmail">—</strong></div>
+   <div class="field full"><small>Address</small><strong id="customerAddress">—</strong></div>
+  </div></section>
+  <section class="section"><h2><span class="num">2.</span> Insured vehicle</h2><div class="grid">
+   <div class="field"><small>Registration</small><strong id="registration">—</strong></div>
+   <div class="field"><small>Make</small><strong id="vehicleMake">—</strong></div>
+   <div class="field"><small>Model</small><strong id="vehicleModel">—</strong></div>
+   <div class="field"><small>Year</small><strong id="vehicleYear">—</strong></div>
+   <div class="field"><small>Colour</small><strong id="vehicleColour">—</strong></div>
+   <div class="field"><small>Vehicle value</small><strong id="vehicleValue">—</strong></div>
+  </div></section>
+  <section class="section"><h2><span class="num">3.</span> Period of insurance</h2><div class="grid">
+   <div class="field"><small>Cover start</small><strong id="coverStart">—</strong></div>
+   <div class="field"><small>Cover end</small><strong id="coverEnd">—</strong></div>
+  </div></section>
+  <section class="section"><h2><span class="num">4.</span> Type and extent of cover</h2><div class="grid">
+   <div class="field"><small>Cover type</small><strong id="coverType">—</strong></div>
+   <div class="field"><small>Insurance plan</small><strong id="insurancePlan">—</strong></div>
+  </div></section>
+  <section class="section"><h2><span class="num">5.</span> Insurer information</h2><div class="grid">
+   <div class="field full"><small>Insurer / underwriter</small><strong id="underwriter">Not supplied in the policy record</strong></div>
+  </div></section>
+  <section class="section"><h2><span class="num">6.</span> Policy and payment reference</h2><div class="grid">
+   <div class="field"><small>Policy reference</small><strong id="policyReference">—</strong></div>
+   <div class="field"><small>Order reference</small><strong id="orderReference">—</strong></div>
+   <div class="field"><small>Policy status</small><strong id="policyStatus">—</strong></div>
+   <div class="field"><small>Payment status</small><strong id="paymentStatus">—</strong></div>
+  </div></section>
+ </div>
+ <aside class="summary">
+  <h2>Policy Summary</h2>
+  <div class="summary-grid">
+   <div class="summary-row"><small>Policy reference</small><strong id="summaryPolicy">—</strong></div>
+   <div class="summary-row"><small>Cover type</small><strong id="summaryCover">—</strong></div>
+   <div class="summary-row"><small>Start date</small><strong id="summaryStart">—</strong></div>
+   <div class="summary-row"><small>End date</small><strong id="summaryEnd">—</strong></div>
+   <div class="summary-row"><small>Vehicle</small><strong id="summaryVehicle">—</strong></div>
+   <div class="summary-row"><small>Registration</small><strong id="summaryRegistration">—</strong></div>
+   <div class="summary-row"><small>Status</small><strong id="summaryStatus">—</strong></div>
+  </div>
+ </aside>
 </div>
-</section>
-
-<section class="section">
-<h2>Insured person</h2>
-<div class="grid">
-<div class="field"><small>Full name</small><strong id="customerName">—</strong></div>
-<div class="field"><small>Email address</small><strong id="customerEmail">—</strong></div>
-<div class="field full"><small>Address</small><strong id="customerAddress">—</strong></div>
-</div>
-</section>
-
-<section class="section">
-<h2>Insured vehicle</h2>
-<div class="grid">
-<div class="field"><small>Registration</small><strong id="registration">—</strong></div>
-<div class="field"><small>Make</small><strong id="vehicleMake">—</strong></div>
-<div class="field"><small>Model</small><strong id="vehicleModel">—</strong></div>
-<div class="field"><small>Year</small><strong id="vehicleYear">—</strong></div>
-<div class="field"><small>Colour</small><strong id="vehicleColour">—</strong></div>
-<div class="field"><small>Vehicle value</small><strong id="vehicleValue">—</strong></div>
-</div>
-</section>
-
-<section class="section">
-<h2>Insurance details</h2>
-<div class="grid">
-<div class="field"><small>Cover type</small><strong id="coverType">—</strong></div>
-<div class="field"><small>Payment status</small><strong id="paymentStatus">—</strong></div>
-<div class="field full"><small>Insurer / underwriter</small><strong id="underwriter">Not supplied in the policy record</strong></div>
-</div>
-</section>
-
-<div class="notice">
-<strong>Draft design mock-up — not proof of insurance</strong><br>
-This page is an illustrative design only. The ALLIANZ name is shown solely as a visual reference; this document is not issued, approved, endorsed or authorised by Allianz or any insurer. It does not confirm that insurance cover exists or is in force and must not be used as evidence of insurance.
-</div>
-
-<footer class="footer">
-<span>GoShorty · Draft design mock-up only</span>
-<span id="footerReference">—</span>
-</footer>
-
+<div class="notice"><strong>Draft design mock-up — not proof of insurance</strong><br>This page is an illustrative design only. The ALLIANZ name is shown solely as a visual reference; this document is not issued, approved, endorsed or authorised by Allianz or any insurer. It does not confirm that insurance cover exists or is in force and must not be used as evidence of insurance.</div>
+<footer class="footer"><span>GoShorty · Draft design mock-up only</span><span id="footerReference">—</span></footer>
 </main>
-
 <script>
 const CONFIG = window.GOSHORTY_CONFIG || {};
 
@@ -249,6 +282,5 @@ ${content}
 
 loadDocument();
 </script>
-
 </body>
 </html>

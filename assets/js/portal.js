@@ -87,7 +87,7 @@
   host.innerHTML=docs.map(([name,desc,keys])=>{
    const url=safeUrl(raw(o,...keys));
    return '<article class="document-card"><span class="document-icon">PDF</span><h3>'+esc(name)+'</h3><p>'+esc(desc)+'</p>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View document ↗</a>':'<button type="button" disabled>Not yet available</button>')+'</article>';
-  }).join("");
+  }).join("")+'<article class="document-card"><span class="document-icon">GS</span><h3>GoShorty policy summary</h3><p>A personalised summary generated from the details saved on your policy record. This is not proof of insurance.</p><a href="policy-summary.html?policy='+encodeURIComponent(raw(o,"id","policy_id")||"")+'" target="_blank" rel="noopener noreferrer">View / print summary ↗</a></article>';
  }
  const out=$("#signout");
  if(out)out.addEventListener("click",async()=>{try{if(!sb)sb=client();await sb.auth.signOut();location.href="sign-in.html";}catch(e){alert(e.message);}});

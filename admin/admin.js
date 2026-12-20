@@ -5,9 +5,9 @@
  const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const money=p=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(Number(p||0)/100);
  const date=v=>v?new Date(v).toLocaleDateString("en-GB"):"—";
- async function api(action,customer){
+ async function api(action,customer,email){
   const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error("Please sign in again.");
-  const res=await fetch(cfg.SUPABASE_URL+"/functions/v1/admin-portal",{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.SUPABASE_ANON_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({action,customer})});
+  const res=await fetch(cfg.SUPABASE_URL+"/functions/v1/admin-portal",{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.SUPABASE_ANON_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({action,customer,email})});
   const data=await res.json();if(!res.ok)throw new Error(data.error||"Admin request failed.");return data;
  }
  async function load(){
@@ -32,14 +32,15 @@
  });
  $("#signout").addEventListener("click",async()=>{await sb.auth.signOut();location.reload();});
  $("#refresh").addEventListener("click",async()=>{try{await load();}catch(e){$("#login-msg").textContent=e.message;}});
- $("#repair-accounts").addEventListener("click",async()=>{
-  const b=$("#repair-accounts"),msg=$("#repair-msg");
-  b.disabled=true;msg.textContent="Connecting existing customer accounts and sending password setup emails…";
+ $("#password-reset-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const b=$("#send-password-reset"),msg=$("#password-reset-msg"),email=$("#reset-email").value.trim();
+  b.disabled=true;msg.textContent="Checking account and sending password reset email…";
   try{
-   const result=await api("repair-unlinked-orders");
-   msg.textContent=result.linkedCount+" existing policy record(s) connected to customer accounts. "+((result.warnings||[]).join(" ")||"Password setup emails sent for newly created accounts.");
-   await load();
-  }catch(e){msg.textContent=e.message;}
+   const result=await api("send-password-reset",null,email);
+   msg.textContent=result.message||"Password reset email sent.";
+   $("#password-reset-form").reset();
+  }catch(err){msg.textContent=err.message;}
   finally{b.disabled=false;}
  });
 

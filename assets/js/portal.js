@@ -85,7 +85,7 @@
   ];
   host.innerHTML='<article class="document-card"><span class="document-icon">PDF</span><h3>Certificate of Motor Insurance</h3><p>Draft certificate populated from your saved policy details. Not issued by an insurer and not valid as proof of insurance.</p><a href="certificate-of-motor-insurance.html?policy='+encodeURIComponent(raw(o,"id","policy_id")||"")+'" target="_blank" rel="noopener noreferrer">View draft certificate ↗</a></article>'+docs.map(([name,desc,keys])=>{
    const configured=safeUrl(raw(o,...keys));
-   const url=name==="Insurance Product Information Document (IPID)"?"/supporting-material/insurance-product-information-document-draft.html":configured;
+   const url=name==="Policy wording"?"/goshorty.org.pdf":(name==="Insurance Product Information Document (IPID)"?"/supporting-material/insurance-product-information-document-draft.html":configured);
    return '<article class="document-card"><span class="document-icon">PDF</span><h3>'+esc(name)+'</h3><p>'+esc(desc)+'</p>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View document ↗</a>':'<button type="button" disabled>Not yet available</button>')+'</article>';
   }).join("");
  }

@@ -1,8 +1,62 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11121b"><title>Set your password | GoShorty</title><link rel="stylesheet" href="../assets/css/styles.css"></head>
-<body class="auth-page"><header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">g</span><span>go<span class="brand-light">shorty</span></span></a></header>
-<main class="auth-shell"><div class="auth-art"><div class="auth-glow"></div><span class="eyebrow">YOUR ACCOUNT, YOUR WAY</span><h1>One more step.<br><span>Set your password.</span></h1><p>Create a password to securely access your GoShorty customer account.</p><div class="auth-ribbon"></div></div>
-<section class="auth-card"><span class="eyebrow">CUSTOMER PORTAL</span><h2>Set password</h2><p class="muted">Choose a password you'll remember.</p><form id="password-form"><label>New password<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><label>Confirm password<input name="confirm_password" type="password" minlength="8" autocomplete="new-password" required></label><p class="form-status" id="password-status" role="status"></p><button class="primary-button full-button" type="submit">Save password <span>→</span></button></form></section></main>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1c1e2b">
+<title>Set your password | GoShorty</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<style>
+body.password-page{min-height:100vh;background:#1c1e2b;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+.password-page .password-wrap{width:min(100% - 36px,520px);margin:0 auto;padding:54px 0 70px}
+.password-page .home-brand{width:max-content;margin:0 auto 42px;text-align:center}
+.password-page .home-brand h1{margin:0;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:43px;font-weight:800;letter-spacing:-2.5px;line-height:1}
+.password-page .brand-dashes{display:flex;gap:5px;width:max-content;margin:7px auto 0}
+.password-page .brand-dashes i{display:block;width:17px;height:2px;transform:skewX(-35deg);background:#64dfaa}
+.password-page .brand-dashes i:nth-child(2){background:#60d5be}.password-page .brand-dashes i:nth-child(3){background:#58bbd4}.password-page .brand-dashes i:nth-child(4){background:#5596e7}.password-page .brand-dashes i:nth-child(5){background:#685cf5}.password-page .brand-dashes i:nth-child(6){background:#ab4df4}.password-page .brand-dashes i:nth-child(7){background:#d343ee}
+.password-page .password-intro{text-align:center;margin:0 auto 28px;max-width:440px}
+.password-page .password-intro .eyebrow{font-size:10px;letter-spacing:2px;font-weight:700;color:#b99bf5}
+.password-page .password-intro h2{font:800 clamp(30px,7vw,40px)/1.12 'Manrope',Arial,sans-serif;letter-spacing:-1.5px;margin:10px 0}
+.password-page .password-intro p{font-size:14px;color:#b9b8c7;margin:0}
+.password-page .password-card{background:#101116;border:1px solid rgba(255,255,255,.1);border-radius:17px;padding:30px;box-shadow:0 22px 65px rgba(0,0,0,.38)}
+.password-page .password-card .eyebrow{font-size:10px;letter-spacing:1.8px;color:#b99bf5;font-weight:700}
+.password-page .password-card h3{font:800 25px 'Manrope',Arial,sans-serif;margin:8px 0 4px}
+.password-page .password-card .muted{color:#a5a6b7;font-size:13px;margin:0}
+.password-page #password-form{display:grid;gap:17px;margin-top:25px}
+.password-page #password-form label{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:700;color:#e5e3ec}
+.password-page #password-form input{height:49px;width:100%;padding:0 14px;border:1px solid #383946;border-radius:8px;background:#1b1c24;color:#fff;font:14px Arial,sans-serif;outline:none}
+.password-page #password-form input:focus{border-color:#9a75ee;box-shadow:0 0 0 3px rgba(133,87,232,.15)}
+.password-page #password-form .primary-button{margin-top:3px;width:100%;min-height:50px;border:0;border-radius:8px;background:#8557e8;color:#fff;font-weight:800;cursor:pointer}
+.password-page #password-form .primary-button:hover{background:#986ef1}
+.password-page .form-status{min-height:18px;margin:0;font-size:12px;color:#f2c6a3}
+.password-page .password-note{text-align:center;color:#88899a;font-size:11px;margin:20px 0 0}
+@media(max-width:520px){.password-page .password-wrap{padding-top:38px}.password-page .home-brand{margin-bottom:34px}.password-page .password-card{padding:23px 20px}}
+</style>
+</head>
+<body class="password-page">
+<main class="password-wrap">
+<header class="home-brand" aria-label="GoShorty">
+<h1>GoShorty</h1>
+<div class="brand-dashes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+<section class="password-intro">
+<span class="eyebrow">WELCOME TO GOSHORTY</span>
+<h2>Set your password</h2>
+<p>Create a secure password to access your GoShorty customer account.</p>
+</section>
+<section class="password-card">
+<span class="eyebrow">CUSTOMER PORTAL</span>
+<h3>Create your password</h3>
+<p class="muted">Choose a password you'll remember.</p>
+<form id="password-form">
+<label>New password<input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Enter a new password" required></label>
+<label>Confirm password<input name="confirm_password" type="password" minlength="8" autocomplete="new-password" placeholder="Enter your password again" required></label>
+<p class="form-status" id="password-status" role="status"></p>
+<button class="primary-button full-button" type="submit">Save password <span>→</span></button>
+</form>
+</section>
+<p class="password-note">Your password is encrypted and kept secure.</p>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/config.js"></script><script>
 (() => {
  const form=document.getElementById("password-form"),status=document.getElementById("password-status"),cfg=window.GOSHORTY_CONFIG||{};

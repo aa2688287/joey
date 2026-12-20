@@ -1,33 +1,147 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Insurance Product Information Document | GoShorty</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f3f6;color:#171923;font:15px/1.45 Arial,Helvetica,sans-serif}.page{max-width:900px;margin:28px auto;background:#fff;padding:34px 40px;box-shadow:0 4px 24px #10182818}.brand{display:flex;align-items:center;gap:12px;color:#172b55;font-size:26px;font-weight:700}.mark{width:38px;height:38px;border:5px solid #173b78;border-radius:50%;display:inline-block;position:relative}.mark:after{content:"";position:absolute;width:18px;height:5px;background:#173b78;left:7px;top:11px;transform:rotate(-35deg)}h1{font-size:25px;margin:28px 0 4px}h2{font-size:18px;margin:0 0 12px}.sub{color:#555;margin:0 0 20px}.notice{border:1px solid #9b7a24;background:#fff8e5;padding:10px 13px;font-size:12px;margin:18px 0 22px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}.panel{border:1px solid #b9bec8;padding:17px 18px;min-height:100%}.insured{background:#f7f8fb}.panel h2{padding-bottom:9px;border-bottom:2px solid #1b315d}.panel p{margin:9px 0}.panel ul{padding-left:19px;margin:8px 0}.right{display:flex;flex-direction:column;gap:14px}.right .panel{flex:1}.section{border:1px solid #b9bec8;margin-top:15px;padding:16px 18px}.section h2{border-bottom:2px solid #1b315d;padding-bottom:8px}.placeholder{color:#505968}.footer{margin-top:30px;border-top:1px solid #c7cbd2;padding-top:12px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.5px;color:#343a46}
-@media(max-width:650px){.page{margin:0;padding:22px 17px}.columns{grid-template-columns:1fr}.brand{font-size:23px}}
+*{box-sizing:border-box}
+:root{--navy:#102e5e;--blue:#1765ad;--line:#b9c8d8;--pale:#edf4fa;--ink:#182433;--muted:#536273}
+html{background:#e9edf2}
+body{margin:0;color:var(--ink);font:13px/1.42 Arial,Helvetica,sans-serif}
+.sheet{width:min(210mm,100%);min-height:297mm;margin:22px auto;background:#fff;box-shadow:0 3px 18px #152b4522;padding:15mm 15mm 13mm;position:relative;display:flex;flex-direction:column}
+.topbar{height:8px;background:var(--blue);margin:-15mm -15mm 8mm}
+.brandrow{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--navy);padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:24px;font-weight:700;letter-spacing:-.5px}
+.brandmark{width:34px;height:34px;border:4px solid var(--blue);border-radius:50%;position:relative;display:inline-block}
+.brandmark:after{content:"";position:absolute;width:18px;height:4px;background:var(--blue);left:4px;top:11px;transform:rotate(-35deg)}
+.doclabel{text-align:right;color:var(--navy);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+h1{font-size:23px;color:var(--navy);margin:17px 0 4px}
+.intro{margin:0 0 13px;color:var(--muted);font-size:12px}
+.meta{display:flex;gap:20px;flex-wrap:wrap;padding:9px 11px;background:var(--pale);border-left:4px solid var(--blue);margin-bottom:13px}
+.meta strong{color:var(--navy)}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.panel{border:1px solid var(--line);padding:12px 13px;background:#fff}
+.panel h2,.section h2{font-size:15px;color:var(--navy);margin:0 0 8px;padding:0 0 7px;border-bottom:2px solid var(--blue)}
+.insured{background:#f7fafe;display:flex;flex-direction:column}
+.right{display:flex;flex-direction:column;gap:12px}
+.right .panel{flex:1}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:18px}
+li{margin:4px 0}
+.placeholder{color:var(--muted)}
+.section{border:1px solid var(--line);padding:11px 13px;margin-top:11px}
+.section h2{margin-bottom:6px}
+.small{font-size:11px;color:var(--muted)}
+.pagefoot{margin-top:auto;padding-top:12px}
+.footline{border-top:1px solid var(--line);padding-top:8px;display:flex;justify-content:space-between;gap:12px;color:#526174;font-size:10px}
+.draft{margin-top:8px;text-align:center;border:1.5px solid #a43d35;color:#8f2824;background:#fff7f6;padding:7px 9px;font-size:11px;font-weight:800;letter-spacing:1px}
+.page2title{font-size:19px;color:var(--navy);margin:17px 0 12px}
+.page2grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.page2grid .section{margin:0;min-height:95px}
+.page2grid .wide{grid-column:1/-1}
+@media(max-width:680px){
+.sheet{width:100%;min-height:100vh;margin:0;padding:22px 17px;box-shadow:none}
+.topbar{margin:-22px -17px 20px}
+.columns{grid-template-columns:1fr}
+.page2grid{grid-template-columns:1fr}
+.page2grid .wide{grid-column:auto}
+.brand{font-size:22px}
+}
+@page{size:A4;margin:0}
+@media print{
+html,body{background:#fff}
+.sheet{width:210mm;height:297mm;min-height:297mm;margin:0;box-shadow:none;page-break-after:always;break-after:page;padding:15mm 15mm 13mm}
+.sheet:last-child{page-break-after:auto;break-after:auto}
+.topbar{margin:-15mm -15mm 8mm}
+}
 </style>
 </head>
-<body><main class="page">
-<div class="brand"><span class="mark" aria-hidden="true"></span><span>GoShorty</span></div>
+<body>
+<main>
+<section class="sheet">
+<div class="topbar"></div>
+<header class="brandrow">
+<div class="brand"><span class="brandmark" aria-hidden="true"></span><span>GoShorty</span></div>
+<div class="doclabel">Insurance product<br>information document</div>
+</header>
 <h1>Insurance Product Information Document</h1>
-<p class="sub"><strong>Product:</strong> Temporary motor insurance · <strong>Cover type:</strong> Fully comprehensive (proposed)</p>
-<div class="notice"><strong>Draft mock-up for layout review only.</strong> This is not an approved IPID, does not confirm insurance cover and must not be used to make a purchasing decision or as evidence of insurance. Insurer identity, policy terms, limits, exclusions and regulatory details require confirmation and approval by the authorised insurer/product provider.</div>
+<p class="intro">This document provides a summary of the proposed insurance product. Full pre-contractual and contractual information is provided in the policy wording and schedule.</p>
+<div class="meta"><span><strong>Product:</strong> Temporary motor insurance</span><span><strong>Cover:</strong> Fully comprehensive (proposed)</span></div>
 <div class="columns">
-<section class="panel insured"><h2>What is insured?</h2>
-<p class="placeholder">The final insurer-approved wording for the insured benefits has not yet been supplied.</p>
-<ul><li>Proposed product type: temporary motor insurance.</li><li>Proposed cover level: fully comprehensive.</li><li>Insured vehicle, permitted drivers, territorial limits, benefits, limits and excesses: to be confirmed in the approved policy wording.</li></ul>
-<p class="placeholder">No specific benefit, limit or protection is confirmed by this draft.</p>
+<section class="panel insured">
+<h2>What is insured?</h2>
+<p class="placeholder">The final insurer-approved benefits and cover limits have not yet been supplied. The points below are product-outline placeholders only.</p>
+<ul>
+<li>Temporary motor insurance for an eligible vehicle and driver.</li>
+<li>Proposed cover level: fully comprehensive.</li>
+<li>Cover is intended to apply only for the period shown on the individual policy schedule.</li>
+<li>Vehicle use, permitted drivers, territorial limits, insured events, benefits, limits and excesses must all be confirmed in the approved policy wording.</li>
+</ul>
+<p class="placeholder">No benefit, limit or protection is confirmed by this draft. Please refer to the final insurer-approved policy documents.</p>
 </section>
 <div class="right">
-<section class="panel"><h2>What is not insured?</h2><p class="placeholder">The insurer's approved exclusions have not yet been supplied. Refer to the final policy wording once issued.</p></section>
-<section class="panel"><h2>Are there any restrictions on cover?</h2><p class="placeholder">Eligibility criteria, driver restrictions, vehicle restrictions, excesses and other limitations are to be confirmed by the insurer.</p></section>
-</div></div>
-<section class="section"><h2>Where am I covered?</h2><p class="placeholder">Territorial limits and any permitted travel outside the United Kingdom must be confirmed in the approved policy documents.</p></section>
-<section class="section"><h2>What are my obligations?</h2><p class="placeholder">The policyholder's duties, information requirements and claims notification process must be taken from the final policy wording.</p></section>
-<section class="section"><h2>When and how do I pay?</h2><p class="placeholder">Payment arrangements are to be confirmed by the product provider.</p></section>
-<section class="section"><h2>When does the cover start and end?</h2><p class="placeholder">The exact commencement and expiry dates and times will be shown in the individual policy documents, subject to insurer confirmation.</p></section>
-<section class="section"><h2>How do I cancel the contract?</h2><p class="placeholder">Cancellation rights, charges and procedures must be confirmed in the approved policy wording.</p></section>
-<section class="section"><h2>Who provides this insurance?</h2><p class="placeholder">Insurer / underwriting company: to be confirmed. GoShorty branding on this draft does not identify or imply an insurer.</p></section>
-<div class="footer">DRAFT MOCK-UP — NOT AN OFFICIAL INSURANCE DOCUMENT</div>
-</main></body></html>
+<section class="panel">
+<h2>What is not insured?</h2>
+<p class="placeholder">The insurer's final exclusions have not been provided. Exclusions may apply to particular uses, drivers, vehicles, events or losses. The complete list must be taken from the approved policy wording.</p>
+</section>
+<section class="panel">
+<h2>Are there any restrictions on cover?</h2>
+<p class="placeholder">Eligibility requirements, driver and vehicle restrictions, permitted use, excesses, policy duration limits and other conditions are to be confirmed by the insurer before this document is used.</p>
+</section>
+</div>
+</div>
+<section class="section">
+<h2>Where am I covered?</h2>
+<p class="placeholder">The geographical area in which cover applies, including any conditions for travel outside the United Kingdom, must be confirmed in the final policy wording.</p>
+</section>
+<section class="section">
+<h2>What are my obligations?</h2>
+<p class="placeholder">The policyholder must provide accurate information, meet all policy conditions, take reasonable care of the vehicle and notify the insurer of claims in accordance with the approved policy wording. These requirements are placeholders pending insurer approval.</p>
+</section>
+<div class="pagefoot">
+<div class="footline"><span>GoShorty · Temporary motor insurance</span><span>Page 1 of 2</span></div>
+<div class="draft">DRAFT MOCK-UP — NOT REAL — NOT AN OFFICIAL INSURANCE DOCUMENT</div>
+</div>
+</section>
+<section class="sheet">
+<div class="topbar"></div>
+<header class="brandrow">
+<div class="brand"><span class="brandmark" aria-hidden="true"></span><span>GoShorty</span></div>
+<div class="doclabel">Insurance product<br>information document</div>
+</header>
+<h2 class="page2title">Important information about your policy</h2>
+<div class="page2grid">
+<section class="section">
+<h2>When and how do I pay?</h2>
+<p class="placeholder">Payment methods, payment timing and any applicable charges must be confirmed by the product provider and shown in the final customer documentation.</p>
+</section>
+<section class="section">
+<h2>When does the cover start and end?</h2>
+<p class="placeholder">The policy start and end date and time will be shown on the individual policy schedule. The exact terms are subject to insurer approval.</p>
+</section>
+<section class="section">
+<h2>How do I cancel the contract?</h2>
+<p class="placeholder">Cancellation rights, any applicable charges, the method of cancellation and any refund arrangements must be confirmed in the approved policy wording.</p>
+</section>
+<section class="section">
+<h2>Who provides this insurance?</h2>
+<p class="placeholder">Insurer / underwriting company: to be confirmed. This draft does not identify or imply that any particular insurer has agreed to provide the product.</p>
+</section>
+<section class="section wide">
+<h2>Where can I find the full terms and conditions?</h2>
+<p class="placeholder">Please consult the final insurer-approved policy wording, policy schedule and customer documentation for the complete terms, conditions, exclusions, limits and claims procedures. This draft is not a substitute for those documents.</p>
+</section>
+<section class="section wide">
+<h2>Important note</h2>
+<p class="placeholder">This is a design and wording placeholder prepared for internal layout review. It has not been approved by an insurer, underwriter, compliance function or regulator. All product details, insurer information, policy terms, limits, exclusions and regulatory disclosures must be checked and approved before publication or customer use.</p>
+</section>
+</div>
+<div class="pagefoot">
+<div class="footline"><span>GoShorty · Temporary motor insurance</span><span>Page 2 of 2</span></div>
+<div class="draft">DRAFT MOCK-UP — NOT REAL — NOT AN OFFICIAL INSURANCE DOCUMENT</div>
+</div>
+</section>
+</main>
+</body>
+</html>

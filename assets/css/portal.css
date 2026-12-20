@@ -141,3 +141,16 @@ body.portal-page{
 .portal-header .portal-brand .brand-dashes i:nth-child(6){background:#ab4df4}
 .portal-header .portal-brand .brand-dashes i:nth-child(7){background:#d343ee}
 @media(max-width:700px){.portal-header .portal-brand-name{font-size:23px}.portal-header .portal-brand .brand-dashes i{width:10px}}
+
+
+/* Match the homepage GoShorty logo in the dashboard footer */
+.site-footer .footer-home-brand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;color:#fff;text-decoration:none;white-space:nowrap}
+.site-footer .footer-home-brand-name{font-family:Arial,Helvetica,sans-serif;font-size:21px;font-weight:800;letter-spacing:-1.3px;line-height:1}
+.site-footer .footer-home-brand-dashes{display:flex;gap:3px;width:max-content;margin-top:4px}
+.site-footer .footer-home-brand-dashes i{display:block;width:9px;height:2px;transform:skewX(-35deg);background:#64dfaa}
+.site-footer .footer-home-brand-dashes i:nth-child(2){background:#60d5be}
+.site-footer .footer-home-brand-dashes i:nth-child(3){background:#58bbd4}
+.site-footer .footer-home-brand-dashes i:nth-child(4){background:#5596e7}
+.site-footer .footer-home-brand-dashes i:nth-child(5){background:#685cf5}
+.site-footer .footer-home-brand-dashes i:nth-child(6){background:#ab4df4}
+.site-footer .footer-home-brand-dashes i:nth-child(7){background:#d343ee}

@@ -51,9 +51,17 @@ li{margin:4px 0}
 @media(max-width:680px){
 .sheet{width:100%;min-height:100vh;margin:0;padding:22px 17px;box-shadow:none}
 .topbar{margin:-22px -17px 20px}
-.columns{grid-template-columns:1fr}
-.page2grid{grid-template-columns:1fr}
-.page2grid .wide{grid-column:auto}
+.columns{grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.right{display:contents}
+.panel{padding:8px 7px;font-size:10px;overflow-wrap:anywhere}
+.panel h2,.section h2{font-size:11px;gap:5px}
+.heading-icon{width:18px;height:18px}
+.heading-icon svg{width:17px;height:17px}
+.insured{grid-row:span 2}
+.right .panel{min-height:0}
+.page2grid{grid-template-columns:1fr 1fr;gap:8px}
+.page2grid .section{padding:8px 7px;min-height:0}
+.page2grid .wide{grid-column:1/-1}
 .brand{font-size:22px}
 }
 @page{size:A4;margin:0}

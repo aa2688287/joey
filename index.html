@@ -19,7 +19,7 @@
   .home-intro-dashes{display:flex;justify-content:center;gap:5px;margin-top:9px}
   .home-intro-dashes i{display:block;width:19px;height:3px;transform:skewX(-35deg);background:#64dfaa}
   .home-intro-dashes i:nth-child(2){background:#60d5be}.home-intro-dashes i:nth-child(3){background:#58bbd4}.home-intro-dashes i:nth-child(4){background:#5596e7}.home-intro-dashes i:nth-child(5){background:#685cf5}.home-intro-dashes i:nth-child(6){background:#ab4df4}.home-intro-dashes i:nth-child(7){background:#d343ee}
-  .home-intro-swoosh{position:absolute;left:-120%;top:50%;width:240%;height:44%;transform:translateY(-50%) rotate(-9deg);animation:homeSwoosh 1.05s cubic-bezier(.7,0,.2,1) .08s both;pointer-events:none}
+  .home-intro-swoosh{position:absolute;left:-120%;top:50%;width:240%;height:44%;transform:translateY(-50%) rotate(-9deg);animation:homeSwoosh 1.3s cubic-bezier(.7,0,.2,1) .08s both;pointer-events:none}
   .home-intro-swoosh svg{width:100%;height:100%;overflow:visible}
   @keyframes homeSwoosh{0%{transform:translate(-18%, -50%) rotate(-9deg)}100%{transform:translate(75%, -50%) rotate(-9deg)}}
   @media(prefers-reduced-motion:reduce){.home-intro-swoosh{animation-duration:.01ms}.home-intro{transition:none}}
@@ -41,7 +41,7 @@
       intro.classList.add("is-leaving");
       window.setTimeout(() => intro.remove(), 450);
     };
-    window.addEventListener("load", () => window.setTimeout(closeIntro, 650), { once: true });
+    window.addEventListener("load", () => window.setTimeout(closeIntro, 850), { once: true });
     window.setTimeout(closeIntro, 3000);
   })();
 </script>

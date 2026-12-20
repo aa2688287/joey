@@ -23,3 +23,10 @@
 .password-reset-panel input{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #494157;border-radius:8px;background:#171722;color:#fff;font:14px Arial}
 .password-reset-panel .msg{grid-column:1/-1;margin:0}
 @media(max-width:700px){.password-reset-panel{grid-template-columns:1fr;align-items:stretch}}
+
+.owner-add-form{display:grid;grid-template-columns:minmax(220px,1fr) auto;align-items:end;gap:12px;margin:16px 0}
+.owner-add-form label{display:grid;gap:7px;color:#ddd6e8;font-size:12px;font-weight:700}
+.owner-add-form input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #494157;border-radius:8px;background:#171722;color:#fff}
+#owner-admin-panel[hidden]{display:none!important}
+#welcome-email{color:#d7c1ff;font-weight:700;margin:2px 0 7px}
+@media(max-width:700px){.owner-add-form{grid-template-columns:1fr}}

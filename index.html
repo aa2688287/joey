@@ -12,6 +12,40 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body class="home-page reference-home">
+  <style>
+  .home-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#1c1e2b;opacity:1;visibility:visible;transition:opacity .38s ease,visibility .38s ease}
+  .home-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+  .home-intro-wordmark{position:relative;z-index:2;color:#fff;font:800 clamp(38px,10vw,54px)/1 Arial,Helvetica,sans-serif;letter-spacing:-3px}
+  .home-intro-dashes{display:flex;justify-content:center;gap:5px;margin-top:9px}
+  .home-intro-dashes i{display:block;width:19px;height:3px;transform:skewX(-35deg);background:#64dfaa}
+  .home-intro-dashes i:nth-child(2){background:#60d5be}.home-intro-dashes i:nth-child(3){background:#58bbd4}.home-intro-dashes i:nth-child(4){background:#5596e7}.home-intro-dashes i:nth-child(5){background:#685cf5}.home-intro-dashes i:nth-child(6){background:#ab4df4}.home-intro-dashes i:nth-child(7){background:#d343ee}
+  .home-intro-swoosh{position:absolute;left:-120%;top:50%;width:240%;height:44%;transform:translateY(-50%) rotate(-9deg);animation:homeSwoosh 1.05s cubic-bezier(.7,0,.2,1) .08s both;pointer-events:none}
+  .home-intro-swoosh svg{width:100%;height:100%;overflow:visible}
+  @keyframes homeSwoosh{0%{transform:translate(-18%, -50%) rotate(-9deg)}100%{transform:translate(75%, -50%) rotate(-9deg)}}
+  @media(prefers-reduced-motion:reduce){.home-intro-swoosh{animation-duration:.01ms}.home-intro{transition:none}}
+</style>
+<div class="home-intro" id="home-intro" aria-label="Loading GoShorty" role="status">
+  <div class="home-intro-wordmark">GoShorty<div class="home-intro-dashes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="home-intro-swoosh" aria-hidden="true">
+    <svg viewBox="0 0 1200 360" preserveAspectRatio="none"><defs><linearGradient id="intro-swoosh-colours"><stop offset="0" stop-color="#5fe096"/><stop offset=".33" stop-color="#4eb0c4"/><stop offset=".68" stop-color="#3672fa"/><stop offset=".93" stop-color="#c23afc"/></linearGradient></defs><path d="M-80 245 C180 40 370 45 610 150 S980 270 1280 70" fill="none" stroke="url(#intro-swoosh-colours)" stroke-width="105" stroke-linecap="round"/></svg>
+  </div>
+</div>
+<script>
+  (() => {
+    const intro = document.getElementById("home-intro");
+    if (!intro) return;
+    let closed = false;
+    const closeIntro = () => {
+      if (closed) return;
+      closed = true;
+      intro.classList.add("is-leaving");
+      window.setTimeout(() => intro.remove(), 450);
+    };
+    window.addEventListener("load", () => window.setTimeout(closeIntro, 650), { once: true });
+    window.setTimeout(closeIntro, 3000);
+  })();
+</script>
+
   <main class="home-screen">
     <svg class="home-art" viewBox="0 0 384 832" preserveAspectRatio="none" aria-hidden="true">
       <defs>

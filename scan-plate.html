@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1c1e2b">
+  <meta name="description" content="Scan your vehicle registration for a GoShorty temporary car insurance quote.">
+  <title>Scan your plate | GoShorty</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#1c1e2b;color:#fff;font-family:Arial,Helvetica,sans-serif}
+    .scan-page{position:relative;isolation:isolate;min-height:100vh;padding:20px 16px 36px;overflow:hidden}
+    .scan-page:before{content:"";position:fixed;z-index:-1;width:420px;height:170px;left:50%;top:38%;transform:translateX(-50%) rotate(-19deg);border:24px solid transparent;border-top-color:#8557e8;border-right-color:#4eb0c4;border-radius:50%;opacity:.55;filter:blur(1px)}
+    .scan-header{width:min(100%,520px);margin:0 auto 25px;display:flex;align-items:center;justify-content:space-between}
+    .scan-brand{display:inline-flex;flex-direction:column;color:#fff;text-decoration:none;font-size:31px;font-weight:800;letter-spacing:-1.8px;line-height:1}
+    .scan-dashes{display:flex;gap:4px;margin-top:6px}.scan-dashes i{width:14px;height:2px;background:#64dfaa;transform:skewX(-35deg)}.scan-dashes i:nth-child(2){background:#60d5be}.scan-dashes i:nth-child(3){background:#58bbd4}.scan-dashes i:nth-child(4){background:#5596e7}.scan-dashes i:nth-child(5){background:#685cf5}.scan-dashes i:nth-child(6){background:#ab4df4}.scan-dashes i:nth-child(7){background:#d343ee}
+    .scan-back{color:#fff;text-decoration:none;font-size:13px}
+    .scan-content{width:min(100%,480px);margin:0 auto}
+    .scan-heading{text-align:center;margin:0 0 20px}.scan-heading span{font-size:10px;letter-spacing:2px;font-weight:800;color:#c2a8f5}.scan-heading h1{font-size:30px;letter-spacing:-1px;margin:8px 0}.scan-heading p{font-size:13px;line-height:1.5;color:#d6d3e1;margin:0}
+    .camera-frame{position:relative;overflow:hidden;width:100%;aspect-ratio:4/3;border:1px solid #ffffff35;border-radius:15px;background:#090a10;box-shadow:0 15px 45px #0005}
+    video{display:block;width:100%;height:100%;object-fit:cover}
+    .camera-guide{position:absolute;left:7%;right:7%;top:36%;height:29%;border:2px solid #8cffb4;border-radius:9px;box-shadow:0 0 0 999px #0005;pointer-events:none}
+    .camera-guide:after{content:"ALIGN NUMBER PLATE HERE";position:absolute;left:0;right:0;bottom:-27px;text-align:center;color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;text-shadow:0 1px 4px #000}
+    .scan-preview{display:none;width:100%;height:100%;object-fit:contain;background:#090a10}
+    .scan-preview.show{display:block}video.hide{display:none}
+    .scan-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+    .scan-button{min-height:48px;padding:12px 14px;border:0;border-radius:999px;background:#6fed9b;color:#142b20;font-weight:800;font-size:14px;cursor:pointer}
+    .scan-button.secondary{background:#ffffff14;color:#fff;border:1px solid #ffffff40}
+    .scan-button:disabled{opacity:.55;cursor:wait}
+    .scan-result{display:none;margin-top:18px;padding:17px;border-radius:13px;background:#fff;color:#242532}
+    .scan-result.show{display:block}.scan-result label{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;margin-bottom:9px}
+    .scan-result input{width:100%;height:52px;padding:0 13px;border:2px solid #d9dbe3;border-radius:7px;background:#fff;color:#171722;font-size:25px;font-weight:800;letter-spacing:2px;text-align:center;text-transform:uppercase}
+    .scan-result p{margin:9px 0 13px;color:#777987;font-size:11px;line-height:1.5}
+    .scan-result .confirm{width:100%;min-height:48px;border:0;border-radius:999px;background:#6fed9b;color:#142b20;font-size:14px;font-weight:800;cursor:pointer}
+    .scan-status{min-height:20px;margin:13px 0 0;text-align:center;color:#e3deef;font-size:12px;line-height:1.5}
+    .manual-photo{display:block;margin:14px auto 0;color:#c9b4ff;font-size:12px;text-decoration:underline;cursor:pointer}
+    #photo-file{display:none}
+    @media(max-width:380px){.scan-heading h1{font-size:26px}.scan-header{margin-bottom:20px}.scan-page{padding-left:13px;padding-right:13px}}
+  </style>
+</head>
+<body>
+  <main class="scan-page">
+    <header class="scan-header">
+      <a class="scan-brand" href="index.html" aria-label="GoShorty home">GoShorty<span class="scan-dashes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a>
+      <a class="scan-back" href="index.html">← Back to home</a>
+    </header>
+    <section class="scan-content">
+      <div class="scan-heading">
+        <span>QUICKER WAY TO START</span>
+        <h1>Scan your number plate</h1>
+        <p>Allow camera access, line up your vehicle's registration inside the frame and take a picture.</p>
+      </div>
+      <div class="camera-frame">
+        <video id="camera" autoplay muted playsinline></video>
+        <img id="preview" class="scan-preview" alt="Photograph of your number plate">
+        <div class="camera-guide" id="camera-guide"></div>
+      </div>
+      <div class="scan-actions" id="camera-actions">
+        <button class="scan-button" id="start-camera" type="button">Open camera</button>
+        <button class="scan-button secondary" id="take-photo" type="button" disabled>Take picture</button>
+      </div>
+      <div class="scan-result" id="scan-result">
+        <label for="detected-registration">CHECK YOUR REGISTRATION</label>
+        <input id="detected-registration" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <p>Check every letter and number. You can correct anything that wasn't read properly before continuing.</p>
+        <button class="confirm" id="confirm-registration" type="button">Confirm and continue →</button>
+      </div>
+      <p class="scan-status" id="scan-status" role="status">Your camera will only start when you press Open camera.</p>
+      <label class="manual-photo" for="photo-file">Or choose a photo of your number plate</label>
+      <input id="photo-file" type="file" accept="image/*" capture="environment">
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script>
+  (() => {
+    const video=document.getElementById("camera");
+    const preview=document.getElementById("preview");
+    const guide=document.getElementById("camera-guide");
+    const start=document.getElementById("start-camera");
+    const take=document.getElementById("take-photo");
+    const result=document.getElementById("scan-result");
+    const reg=document.getElementById("detected-registration");
+    const status=document.getElementById("scan-status");
+    const file=document.getElementById("photo-file");
+    let stream=null, photoUrl=null;
+    const stopCamera=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}};
+    const cleanText=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+    const bestPlate=s=>{
+      const text=cleanText(s);
+      const modern=text.match(/[A-Z]{2}[0-9]{2}[A-Z]{3}/);
+      if(modern)return modern[0];
+      const lines=String(s||"").toUpperCase().split(/\n+/).map(cleanText).filter(Boolean);
+      return lines.sort((a,b)=>Math.abs(a.length-7)-Math.abs(b.length-7))[0]||text;
+    };
+    async function readPlate(image){
+      if(!window.Tesseract)throw new Error("The number plate reader couldn't load. Please try again or enter the registration manually.");
+      status.textContent="Reading the number plate… this can take a few seconds.";
+      take.disabled=true;
+      const worker=await Tesseract.createWorker("eng",1,{logger:m=>{if(m.status==="recognizing text")status.textContent="Reading number plate… "+Math.round((m.progress||0)*100)+"%";}});
+      try{
+        await worker.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",tessedit_pageseg_mode:"7"});
+        const {data}=await worker.recognize(image);
+        const detected=bestPlate(data.text);
+        reg.value=detected;
+        result.classList.add("show");
+        if(detected.length===7)status.textContent="Please check the registration below, then confirm to continue.";
+        else status.textContent="We couldn't read the full registration confidently. Please correct it below or retake the picture.";
+        reg.focus();
+      }finally{await worker.terminate();take.disabled=false;}
+    }
+    start.addEventListener("click",async()=>{
+      if(!navigator.mediaDevices?.getUserMedia){status.textContent="Camera access isn't available in this browser. Please choose a photo instead.";return;}
+      start.disabled=true;status.textContent="Opening camera…";
+      try{
+        stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false});
+        video.srcObject=stream;await video.play();take.disabled=false;status.textContent="Line up the number plate inside the guide and take a picture.";
+      }catch(err){
+        status.textContent=err.name==="NotAllowedError"?"Camera permission was blocked. Allow camera access in your browser settings, or choose a photo instead.":"We couldn't open the camera. Please choose a photo instead.";
+      }finally{start.disabled=false;}
+    });
+    take.addEventListener("click",async()=>{
+      if(!video.videoWidth)return;
+      const w=video.videoWidth,h=video.videoHeight;
+      const sx=Math.round(w*.07),sy=Math.round(h*.36),sw=Math.round(w*.86),sh=Math.round(h*.29);
+      const canvas=document.createElement("canvas");canvas.width=sw*2;canvas.height=sh*2;
+      const ctx=canvas.getContext("2d");ctx.drawImage(video,sx,sy,sw,sh,0,0,canvas.width,canvas.height);
+      if(photoUrl)URL.revokeObjectURL(photoUrl);
+      canvas.toBlob(async blob=>{
+        if(!blob)return;
+        photoUrl=URL.createObjectURL(blob);preview.src=photoUrl;preview.classList.add("show");video.classList.add("hide");guide.style.display="none";
+        stopCamera();
+        try{await readPlate(canvas);}catch(err){status.textContent=err.message||"We couldn't read that picture. Please try another photo.";}
+      },"image/jpeg",.95);
+    });
+    file.addEventListener("change",async()=>{
+      const selected=file.files&&file.files[0];if(!selected)return;
+      stopCamera();if(photoUrl)URL.revokeObjectURL(photoUrl);
+      photoUrl=URL.createObjectURL(selected);preview.src=photoUrl;preview.classList.add("show");video.classList.add("hide");guide.style.display="none";
+      try{await readPlate(preview);}catch(err){status.textContent=err.message||"We couldn't read that picture. Please try another photo.";}
+    });
+    document.getElementById("confirm-registration").addEventListener("click",()=>{
+      const value=cleanText(reg.value);
+      if(!value){status.textContent="Please enter the registration before continuing.";reg.focus();return;}
+      stopCamera();
+      location.href="quote.html?registration="+encodeURIComponent(value);
+    });
+    window.addEventListener("pagehide",stopCamera);
+  })();
+  </script>
+</body>
+</html>

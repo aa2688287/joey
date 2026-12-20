@@ -7,13 +7,20 @@
 body.home-page.reference-home{
   margin:0;
   min-height:100dvh;
-  height:100dvh;
-  overflow:hidden;
+  height:auto;
+  overflow-x:hidden;
+  overflow-y:auto;
   background:#11121a;
   color:#fff;
   font-family:Arial,Helvetica,sans-serif;
   -webkit-tap-highlight-color:transparent;
-  overscroll-behavior:none;
+  overscroll-behavior-y:auto;
+}
+body.home-page.reference-home::after{
+  content:"";
+  display:block;
+  height:24px;
+  background:#11121a;
 }
 .reference-home .home-screen{
   position:relative;

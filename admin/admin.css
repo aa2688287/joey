@@ -30,3 +30,23 @@
 #owner-admin-panel[hidden]{display:none!important}
 #welcome-email{color:#d7c1ff;font-weight:700;margin:2px 0 7px}
 @media(max-width:700px){.owner-add-form{grid-template-columns:1fr}}
+
+
+/* Keep the owner administrator list fully visible on mobile, including the remove-access control. */
+#owner-admin-panel .table-wrap{overflow-x:visible}
+#owner-admin-panel table{width:100%;min-width:0;table-layout:fixed}
+#owner-admin-panel th,#owner-admin-panel td{padding:10px 7px;overflow-wrap:anywhere}
+#owner-admin-panel th:nth-child(1){width:38%}
+#owner-admin-panel th:nth-child(2){width:16%}
+#owner-admin-panel th:nth-child(3){width:22%}
+#owner-admin-panel th:nth-child(4){width:24%}
+#owner-admin-panel .remove-admin{white-space:normal;max-width:100%;padding:8px 9px;font-size:11px}
+@media(max-width:520px){
+  #owner-admin-panel th,#owner-admin-panel td{padding:9px 4px;font-size:10px}
+  #owner-admin-panel th{font-size:9px;letter-spacing:.3px}
+  #owner-admin-panel th:nth-child(3),#owner-admin-panel td:nth-child(3){display:none}
+  #owner-admin-panel th:nth-child(1){width:43%}
+  #owner-admin-panel th:nth-child(2){width:20%}
+  #owner-admin-panel th:nth-child(4){width:37%}
+  #owner-admin-panel .remove-admin{padding:7px 6px;font-size:10px}
+}

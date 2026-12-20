@@ -15,3 +15,11 @@
 
 /* Remove the oversized decorative ribbon/S artwork from the admin screen. */
 .admin-home-art{display:none!important}
+
+.password-reset-panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,1fr) auto;align-items:end;gap:14px}
+.password-reset-panel h2{margin:7px 0}
+.password-reset-panel p{margin:5px 0 0}
+.password-reset-panel label{display:grid;gap:7px;color:#ddd6e8;font-size:12px;font-weight:700}
+.password-reset-panel input{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #494157;border-radius:8px;background:#171722;color:#fff;font:14px Arial}
+.password-reset-panel .msg{grid-column:1/-1;margin:0}
+@media(max-width:700px){.password-reset-panel{grid-template-columns:1fr;align-items:stretch}}

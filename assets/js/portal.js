@@ -83,7 +83,7 @@
    ["Policy wording","The full terms, conditions, exclusions and obligations of the insurance product.",["policy_wording_url","wording_url"]],
    ["Insurance Product Information Document (IPID)","A summary of the main cover, exclusions, limits and important information.",["ipid_url","product_information_document_url"]]
   ];
-  host.innerHTML='<article class="document-card"><span class="document-icon">DRAFT</span><h3>Certificate of Motor Insurance</h3><p>Draft certificate populated from your saved policy details. Not issued by an insurer and not valid as proof of insurance.</p><a href="certificate-of-motor-insurance.html?policy='+encodeURIComponent(raw(o,"id","policy_id")||"")+'" target="_blank" rel="noopener noreferrer">View draft certificate ↗</a></article>'+docs.map(([name,desc,keys])=>{
+  host.innerHTML='<article class="document-card"><span class="document-icon">PDF</span><h3>Certificate of Motor Insurance</h3><p>Draft certificate populated from your saved policy details. Not issued by an insurer and not valid as proof of insurance.</p><a href="certificate-of-motor-insurance.html?policy='+encodeURIComponent(raw(o,"id","policy_id")||"")+'" target="_blank" rel="noopener noreferrer">View draft certificate ↗</a></article>'+docs.map(([name,desc,keys])=>{
    const url=safeUrl(raw(o,...keys));
    return '<article class="document-card"><span class="document-icon">PDF</span><h3>'+esc(name)+'</h3><p>'+esc(desc)+'</p>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View document ↗</a>':'<button type="button" disabled>Not yet available</button>')+'</article>';
   }).join("");

@@ -1,7 +1,7 @@
 (() => {
  const cfg=window.GOSHORTY_CONFIG||{},$=s=>document.querySelector(s);
  const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
- let orders=[];
+ let orders=[],currentRole="admin",currentEmail="";
  const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const money=p=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(Number(p||0)/100);
  const date=v=>v?new Date(v).toLocaleDateString("en-GB"):"—";
@@ -11,9 +11,13 @@
   const data=await res.json();if(!res.ok)throw new Error(data.error||"Admin request failed.");return data;
  }
  async function load(){
-  const data=await api("list-orders");orders=data.orders||[];
+  const data=await api("list-orders");orders=data.orders||[];currentRole=data.role||"admin";currentEmail=data.email||"";$("#welcome-heading").textContent="Welcome";$("#welcome-email").textContent=currentEmail;$("#owner-admin-panel").hidden=currentRole!=="owner";if(currentRole==="owner")await loadAdmins();
   const now=Date.now(),live=orders.filter(o=>new Date(o.cover_end||0).getTime()>now&&!["cancelled","canceled","expired"].includes(String(o.status||"").toLowerCase()));
   $("#total").textContent=orders.length;$("#active").textContent=live.length;$("#expired").textContent=orders.length-live.length;render();
+ }
+ async function loadAdmins(){
+  const data=await api("list-admins");const admins=data.admins||[];
+  $("#admin-rows").innerHTML=admins.length?admins.map(a=>'<tr><td>'+esc(a.email)+'</td><td>'+esc(a.role)+'</td><td>'+date(a.created_at)+'</td><td>'+(a.role==="owner"?'Owner access': '<button type="button" class="secondary remove-admin" data-email="'+esc(a.email)+'">Remove access</button>')+'</td></tr>').join(""):'<tr><td colspan="4">No administrators found.</td></tr>';
  }
  function render(){
   const q=$("#search").value.trim().toLowerCase(),list=orders.filter(o=>[o.customer_name,o.customer_email,o.vehicle_registration,o.order_reference].some(v=>String(v||"").toLowerCase().includes(q)));
@@ -44,6 +48,19 @@
   finally{b.disabled=false;}
  });
 
+ $("#add-admin-form").addEventListener("submit",async e=>{
+  e.preventDefault();const b=$("#add-admin-btn"),msg=$("#owner-admin-msg"),email=$("#new-admin-email").value.trim();
+  b.disabled=true;msg.textContent="Adding administrator…";
+  try{const result=await api("add-admin",null,email);msg.textContent=result.message||"Administrator added.";$("#add-admin-form").reset();await loadAdmins();}
+  catch(err){msg.textContent=err.message;}finally{b.disabled=false;}
+ });
+ $("#admin-rows").addEventListener("click",async e=>{
+  const b=e.target.closest(".remove-admin");if(!b)return;
+  const email=b.dataset.email;if(!confirm("Remove all GoShorty admin portal access for "+email+"?"))return;
+  b.disabled=true;$("#owner-admin-msg").textContent="Removing administrator access…";
+  try{const result=await api("remove-admin",null,email);$("#owner-admin-msg").textContent=result.message||"Administrator access removed.";await loadAdmins();}
+  catch(err){$("#owner-admin-msg").textContent=err.message;b.disabled=false;}
+ });
  $("#search").addEventListener("input",render);
  $("#create-form").addEventListener("submit",async e=>{
   e.preventDefault();const f=e.currentTarget,b=$("#create-btn"),msg=$("#create-msg");b.disabled=true;msg.textContent="Creating policy…";

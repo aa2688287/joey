@@ -93,6 +93,7 @@
       return lines.sort((a,b)=>Math.abs(a.length-7)-Math.abs(b.length-7))[0]||text;
     };
     async function readPlate(image){
+      result.classList.add("show");
       if(!window.Tesseract)throw new Error("The number plate reader couldn't load. Please try again or enter the registration manually.");
       status.textContent="Reading the number plate… this can take a few seconds.";
       take.disabled=true;
@@ -113,6 +114,7 @@
       start.disabled=true;status.textContent="Opening camera…";
       try{
         stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false});
+        preview.classList.remove("show");video.classList.remove("hide");guide.style.display="block";
         video.srcObject=stream;await video.play();take.disabled=false;status.textContent="Line up the number plate inside the guide and take a picture.";
       }catch(err){
         status.textContent=err.name==="NotAllowedError"?"Camera permission was blocked. Allow camera access in your browser settings, or choose a photo instead.":"We couldn't open the camera. Please choose a photo instead.";
@@ -129,14 +131,14 @@
         if(!blob)return;
         photoUrl=URL.createObjectURL(blob);preview.src=photoUrl;preview.classList.add("show");video.classList.add("hide");guide.style.display="none";
         stopCamera();
-        try{await readPlate(canvas);}catch(err){status.textContent=err.message||"We couldn't read that picture. Please try another photo.";}
+        try{await readPlate(canvas);}catch(err){result.classList.add("show");status.textContent=(err.message||"We couldn't read that picture.")+" You can type the registration above or reopen the camera.";}
       },"image/jpeg",.95);
     });
     file.addEventListener("change",async()=>{
       const selected=file.files&&file.files[0];if(!selected)return;
       stopCamera();if(photoUrl)URL.revokeObjectURL(photoUrl);
       photoUrl=URL.createObjectURL(selected);preview.src=photoUrl;preview.classList.add("show");video.classList.add("hide");guide.style.display="none";
-      try{await readPlate(preview);}catch(err){status.textContent=err.message||"We couldn't read that picture. Please try another photo.";}
+      try{await readPlate(preview);}catch(err){result.classList.add("show");status.textContent=(err.message||"We couldn't read that picture.")+" You can type the registration above.";}
     });
     document.getElementById("confirm-registration").addEventListener("click",()=>{
       const value=cleanText(reg.value);

@@ -21,7 +21,7 @@ h1{font-size:23px;color:var(--navy);margin:17px 0 4px}
 .meta strong{color:var(--navy)}
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
 .panel{border:1px solid var(--line);padding:12px 13px;background:#fff}
-.panel h2,.section h2{font-size:15px;color:var(--navy);margin:0 0 8px;padding:0 0 7px;border-bottom:2px solid var(--blue)}
+.panel h2,.section h2{font-size:15px;color:var(--navy);margin:0 0 8px;padding:0 0 7px;border-bottom:2px solid var(--blue);display:flex;align-items:center;gap:8px}.heading-icon{width:23px;height:23px;flex:none;color:#003781;display:inline-flex;align-items:center;justify-content:center}.heading-icon svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .insured{background:#f7fafe;display:flex;flex-direction:column}
 .right{display:flex;flex-direction:column;gap:12px}
 .right .panel{flex:1}
@@ -69,7 +69,7 @@ html,body{background:#fff}
 <div class="meta"><span><strong>Product:</strong> Temporary motor insurance</span><span><strong>Cover:</strong> Fully comprehensive (proposed)</span></div>
 <div class="columns">
 <section class="panel insured">
-<h2>What is insured?</h2>
+<h2><span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 6v5.3c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3.2Z"/><path d="m8.3 12.1 2.4 2.4 5-5"/></svg></span><span>What is insured?</span></h2>
 <p class="placeholder">The final insurer-approved benefits and cover limits have not yet been supplied. The points below are product-outline placeholders only.</p>
 <ul>
 <li>Temporary motor insurance for an eligible vehicle and driver.</li>
@@ -81,21 +81,21 @@ html,body{background:#fff}
 </section>
 <div class="right">
 <section class="panel">
-<h2>What is not insured?</h2>
+<h2><span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.8 8.8 6.4 6.4m0-6.4-6.4 6.4"/></svg></span><span>What is not insured?</span></h2>
 <p class="placeholder">The insurer's final exclusions have not been provided. Exclusions may apply to particular uses, drivers, vehicles, events or losses. The complete list must be taken from the approved policy wording.</p>
 </section>
 <section class="panel">
-<h2>Are there any restrictions on cover?</h2>
+<h2><span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg></span><span>Are there any restrictions on cover?</span></h2>
 <p class="placeholder">Eligibility requirements, driver and vehicle restrictions, permitted use, excesses, policy duration limits and other conditions are to be confirmed by the insurer before this document is used.</p>
 </section>
 </div>
 </div>
 <section class="section">
-<h2>Where am I covered?</h2>
+<h2><span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span>Where am I covered?</span></h2>
 <p class="placeholder">The geographical area in which cover applies, including any conditions for travel outside the United Kingdom, must be confirmed in the final policy wording.</p>
 </section>
 <section class="section">
-<h2>What are my obligations?</h2>
+<h2><span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l3 3v15H4V3h3Z"/><path d="M8 11h8m-8 4h8m-8-8h4"/></svg></span><span>What are my obligations?</span></h2>
 <p class="placeholder">The policyholder must provide accurate information, meet all policy conditions, take reasonable care of the vehicle and notify the insurer of claims in accordance with the approved policy wording. These requirements are placeholders pending insurer approval.</p>
 </section>
 <div class="pagefoot">
@@ -112,27 +112,27 @@ html,body{background:#fff}
 <h2 class="page2title">Important information about your policy</h2>
 <div class="page2grid">
 <section class="section">
-<h2>When and how do I pay?</h2>
+<h2><span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h4"/></svg></span><span>When and how do I pay?</span></h2>
 <p class="placeholder">Payment methods, payment timing and any applicable charges must be confirmed by the product provider and shown in the final customer documentation.</p>
 </section>
 <section class="section">
-<h2>When does the cover start and end?</h2>
+<h2><span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v4l3 1"/></svg></span><span>When does the cover start and end?</span></h2>
 <p class="placeholder">The policy start and end date and time will be shown on the individual policy schedule. The exact terms are subject to insurer approval.</p>
 </section>
 <section class="section">
-<h2>How do I cancel the contract?</h2>
+<h2><span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14m-7 4v6m3-6v6"/></svg></span><span>How do I cancel the contract?</span></h2>
 <p class="placeholder">Cancellation rights, any applicable charges, the method of cancellation and any refund arrangements must be confirmed in the approved policy wording.</p>
 </section>
 <section class="section">
-<h2>Who provides this insurance?</h2>
+<h2><span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 11h.01M15 11h.01M9 15h.01M15 15h.01M11 21v-3h2v3"/></svg></span><span>Who provides this insurance?</span></h2>
 <p class="placeholder">Insurer / underwriting company: to be confirmed. This draft does not identify or imply that any particular insurer has agreed to provide the product.</p>
 </section>
 <section class="section wide">
-<h2>Where can I find the full terms and conditions?</h2>
+<h2><span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4m-10 4h6m-6 4h6"/></svg></span><span>Where can I find the full terms and conditions?</span></h2>
 <p class="placeholder">Please consult the final insurer-approved policy wording, policy schedule and customer documentation for the complete terms, conditions, exclusions, limits and claims procedures. This draft is not a substitute for those documents.</p>
 </section>
 <section class="section wide">
-<h2>Important note</h2>
+<h2><span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span><span>Important note</span></h2>
 <p class="placeholder">This is a design and wording placeholder prepared for internal layout review. It has not been approved by an insurer, underwriter, compliance function or regulator. All product details, insurer information, policy terms, limits, exclusions and regulatory disclosures must be checked and approved before publication or customer use.</p>
 </section>
 </div>

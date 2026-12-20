@@ -1,0 +1,17 @@
+{
+  "name": "GoShorty",
+  "short_name": "GoShorty",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#171827",
+  "theme_color": "#1c1e2b",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

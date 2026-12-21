@@ -1,13 +1,13 @@
 (() => {
  const cfg=window.GOSHORTY_CONFIG||{},$=s=>document.querySelector(s);
  const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
- let orders=[],currentRole="admin",currentEmail="";
+ let orders=[],currentRole="admin",currentEmail="",editingOrderId=null;
  const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const money=p=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(Number(p||0)/100);
  const date=v=>v?new Date(v).toLocaleDateString("en-GB"):"—";
- async function api(action,customer,email){
+ async function api(action,customer,email,orderId){
   const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error("Please sign in again.");
-  const res=await fetch(cfg.SUPABASE_URL+"/functions/v1/admin-portal",{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.SUPABASE_ANON_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({action,customer,email})});
+  const res=await fetch(cfg.SUPABASE_URL+"/functions/v1/admin-portal",{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.SUPABASE_ANON_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({action,customer,email,orderId})});
   const data=await res.json();if(!res.ok)throw new Error(data.error||"Admin request failed.");return data;
  }
  async function load(){
@@ -21,7 +21,7 @@
  }
  function render(){
   const q=$("#search").value.trim().toLowerCase(),list=orders.filter(o=>[o.customer_name,o.customer_email,o.vehicle_registration,o.order_reference].some(v=>String(v||"").toLowerCase().includes(q)));
-  $("#rows").innerHTML=list.length?list.map(o=>'<tr><td><strong>'+esc(o.customer_name)+'</strong><small>'+esc(o.customer_email)+'</small></td><td>'+esc([o.vehicle_make,o.vehicle_model].filter(Boolean).join(" "))+'<small>'+esc(o.vehicle_registration)+'</small></td><td>'+esc(o.plan)+'</td><td>'+money(o.amount_pence)+'</td><td class="paid">Paid</td><td>'+date(o.created_at)+'</td></tr>').join(""):'<tr><td colspan="6">No matching policies found.</td></tr>';
+  $("#rows").innerHTML=list.length?list.map(o=>'<tr><td><strong>'+esc(o.customer_name)+'</strong><small>'+esc(o.customer_email)+'</small></td><td>'+esc([o.vehicle_make,o.vehicle_model].filter(Boolean).join(" "))+'<small>'+esc(o.vehicle_registration)+'</small></td><td>'+esc(o.plan)+'</td><td>'+money(o.amount_pence)+'</td><td class="paid">'+esc(o.payment_status||"Paid")+'</td><td>'+date(o.created_at)+'</td><td><button type="button" class="secondary edit-policy" data-id="'+esc(o.id)+'">Edit</button> <button type="button" class="secondary renew-policy" data-id="'+esc(o.id)+'">Renew</button></td></tr>').join(""):'<tr><td colspan="7">No matching policies found.</td></tr>';
  }
  async function sessionCheck(){
   const {data:{session}}=await sb.auth.getSession();
@@ -62,6 +62,15 @@
   catch(err){$("#owner-admin-msg").textContent=err.message;b.disabled=false;}
  });
  $("#search").addEventListener("input",render);
+ $("#rows").addEventListener("click",e=>{
+  const b=e.target.closest(".edit-policy,.renew-policy");if(!b)return;
+  const o=orders.find(x=>x.id===b.dataset.id);if(!o)return;
+  const renew=b.classList.contains("renew-policy"),set=(id,value)=>$("#"+id).value=value??"";
+  set("title",o.driver_title);set("name",o.customer_name);set("customer-email",o.customer_email);set("phone",o.customer_phone);set("dob",o.driver_date_of_birth);set("occupation",o.driver_occupation);set("address",o.customer_address);set("licence",o.driving_license_number);set("reg",o.vehicle_registration);set("make",o.vehicle_make);set("model",o.vehicle_model);set("year",o.vehicle_year);set("colour",o.vehicle_colour);set("fuel",o.fuel_type);set("vehicle-value",o.vehicle_value);set("plan",o.plan);set("amount",(Number(o.amount_pence||0)/100).toFixed(2));
+  let start=new Date(renew?Math.max(Date.now(),new Date(o.cover_end||Date.now()).getTime()):o.cover_start);start.setMinutes(start.getMinutes()-start.getTimezoneOffset());set("start",start.toISOString().slice(0,16));
+  editingOrderId=renew?null:o.id;$("#form-heading").textContent=renew?"Renew customer policy":"Edit customer policy";$("#form-description").textContent=renew?"Customer details copied from the previous policy. A new policy record and reference will be created; the previous policy remains in history.":"Changes update this policy record without creating a new policy reference.";$("#create-btn").textContent=renew?"Create renewal policy →":"Save policy changes →";$("#create-form").scrollIntoView({behavior:"smooth",block:"start"});
+ });
+
  $("#create-form").addEventListener("submit",async e=>{
   e.preventDefault();const f=e.currentTarget,b=$("#create-btn"),msg=$("#create-msg");b.disabled=true;msg.textContent="Creating policy…";
   const v=id=>$("#"+id).value.trim();
@@ -74,9 +83,9 @@
     vehicleColour:v("colour"),vehicleValue:Number(v("vehicle-value")),fuelType:v("fuel"),plan:v("plan"),amountPence:Math.round(price*100),
     coverStart:new Date(v("start")).toISOString()
    };
-   const result=await api("create-free-order",customer);
-   msg.textContent="Policy "+result.order.order_reference+" created for "+money(result.order.amount_pence)+". "+(result.emailSent?"Confirmation email sent.":(result.emailWarning||""));
-   f.reset();await load();
+   const result=editingOrderId?await api("update-order",customer,null,editingOrderId):await api("create-free-order",customer);
+   msg.textContent=editingOrderId?"Policy "+result.order.order_reference+" updated.":"Policy "+result.order.order_reference+" created for "+money(result.order.amount_pence)+". "+(result.emailSent?"Confirmation email sent.":(result.emailWarning||""));
+   editingOrderId=null;f.reset();$("#form-heading").textContent="Create a policy";$("#form-description").textContent="Enter the customer details, cover option and policy amount.";$("#create-btn").textContent="Create customer policy →";await load();
   }catch(err){msg.textContent=err.message;}finally{b.disabled=false;}
  });
  sessionCheck();

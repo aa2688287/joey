@@ -1,6 +1,87 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11121b"><title>Confirming your account | GoShorty</title><link rel="stylesheet" href="../../assets/css/styles.css"></head>
-<body class="auth-page"><header class="site-header"><a class="brand" href="../../index.html"><span class="brand-mark">g</span><span>go<span class="brand-light">shorty</span></span></a></header><main class="auth-shell"><section class="auth-card"><span class="eyebrow">SECURE CUSTOMER ACCESS</span><h2>Confirming your link</h2><p class="muted" id="callback-status" role="status">Please wait while we securely confirm your account…</p><a class="text-link" href="../../sign-in.html">Return to sign in</a></section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../../assets/js/config.js"></script><script>
-(async()=>{const status=document.getElementById("callback-status"),cfg=window.GOSHORTY_CONFIG||{};try{if(!cfg.SUPABASE_ANON_KEY||cfg.SUPABASE_ANON_KEY.startsWith("ADD_"))throw new Error("The Supabase publishable key has not been configured yet.");const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);const hash=new URLSearchParams(location.hash.slice(1));const access=hash.get("access_token"),refresh=hash.get("refresh_token");if(access&&refresh){const {error}=await sb.auth.setSession({access_token:access,refresh_token:refresh});if(error)throw error;}else{const {data:{session},error}=await sb.auth.getSession();if(error)throw error;if(!session)throw new Error("This link is invalid or has expired. Please request a new email.");}const next=new URLSearchParams(location.search).get("next")||"/set-password/";location.replace(next.startsWith("/")?cfg.SITE_URL+next:cfg.SITE_URL+"/set-password/");}catch(err){status.textContent=err.message||"We could not confirm this link. Please request another email.";}})();
-</script></body></html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11121b">
+  <title>Confirming your account | GoShorty</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body class="auth-page">
+  <header class="site-header">
+    <a class="brand" href="../../index.html"><span class="brand-mark">g</span><span>go<span class="brand-light">shorty</span></span></a>
+  </header>
+  <main class="auth-shell">
+    <section class="auth-card">
+      <span class="eyebrow">SECURE CUSTOMER ACCESS</span>
+      <h2>Confirming your link</h2>
+      <p class="muted" id="callback-status" role="status">Please wait while we securely confirm your account…</p>
+      <a class="text-link" href="../../sign-in.html">Return to sign in</a>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../assets/js/config.js"></script>
+  <script>
+    (async () => {
+      const status = document.getElementById("callback-status");
+      const cfg = window.GOSHORTY_CONFIG || {};
+
+      try {
+        if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY ||
+            cfg.SUPABASE_ANON_KEY.startsWith("ADD_")) {
+          throw new Error("The Supabase project settings have not been configured.");
+        }
+
+        const supabaseClient = window.supabase.createClient(
+          cfg.SUPABASE_URL,
+          cfg.SUPABASE_ANON_KEY
+        );
+
+        const params = new URLSearchParams(window.location.search);
+        const hash = new URLSearchParams(window.location.hash.slice(1));
+
+        const authError = params.get("error_description") || hash.get("error_description");
+        if (authError) throw new Error(authError.replace(/\+/g, " "));
+
+        // PKCE links return ?code=...; exchange it to create the browser session.
+        const code = params.get("code");
+        if (code) {
+          const { error } = await supabaseClient.auth.exchangeCodeForSession(code);
+          if (error) throw error;
+        } else {
+          // Implicit-flow links return access_token and refresh_token in the URL hash.
+          const accessToken = hash.get("access_token");
+          const refreshToken = hash.get("refresh_token");
+
+          if (accessToken && refreshToken) {
+            const { error } = await supabaseClient.auth.setSession({
+              access_token: accessToken,
+              refresh_token: refreshToken
+            });
+            if (error) throw error;
+          }
+        }
+
+        const { data: { session }, error: sessionError } =
+          await supabaseClient.auth.getSession();
+
+        if (sessionError) throw sessionError;
+        if (!session) {
+          throw new Error("This link is invalid or has expired. Please request a new email.");
+        }
+
+        // Only allow the intended local password page as the post-auth destination.
+        const next = params.get("next") || "/set-password/";
+        const destination = next === "/set-password/" ? next : "/set-password/";
+
+        window.location.replace(new URL(destination, cfg.SITE_URL).toString());
+      } catch (error) {
+        console.error("GoShorty authentication callback failed:", error);
+        status.textContent = error.message ||
+          "We could not confirm this link. Please request another email.";
+      }
+    })();
+  </script>
+</body>
+</html>

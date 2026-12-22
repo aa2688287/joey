@@ -5,7 +5,7 @@
 window.GOSHORTY_CONFIG = {
   SUPABASE_URL: "https://koaseuqmbelvxuzrvwnv.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_xrYJCCtbkxaKH8L2ZXjozA_QXqCtAvg",
-  SITE_URL: "https://goshorty.org",
+  SITE_URL: "https://goshortyy.org",
   CHECKOUT_FUNCTION: "create-checkout-session",
   CUSTOMER_SIGN_IN_FUNCTION: "customer-sign-in"
 };

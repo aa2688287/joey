@@ -21,7 +21,7 @@
  }
  function render(){
   const q=$("#search").value.trim().toLowerCase(),list=orders.filter(o=>[o.customer_name,o.customer_email,o.vehicle_registration,o.order_reference].some(v=>String(v||"").toLowerCase().includes(q)));
-  $("#rows").innerHTML=list.length?list.map(o=>'<tr><td><strong>'+esc(o.customer_name)+'</strong><small>'+esc(o.customer_email)+'</small></td><td>'+esc([o.vehicle_make,o.vehicle_model].filter(Boolean).join(" "))+'<small>'+esc(o.vehicle_registration)+'</small></td><td>'+esc(o.plan)+'</td><td>'+money(o.amount_pence)+'</td><td class="paid">'+esc(o.payment_status||"Paid")+'</td><td>'+date(o.created_at)+'</td><td><button type="button" class="secondary edit-policy" data-id="'+esc(o.id)+'">Edit</button> <button type="button" class="secondary renew-policy" data-id="'+esc(o.id)+'">Renew</button></td></tr>').join(""):'<tr><td colspan="7">No matching policies found.</td></tr>';
+  $("#rows").innerHTML=list.length?list.map(o=>'<tr><td><strong>'+esc(o.customer_name)+'</strong><small>'+esc(o.customer_email)+'</small></td><td>'+esc([o.vehicle_make,o.vehicle_model].filter(Boolean).join(" "))+'<small>'+esc(o.vehicle_registration)+'</small></td><td>'+esc(o.plan)+'</td><td>'+money(o.amount_pence)+'</td><td class="paid">'+esc(o.payment_status||"Paid")+'</td><td>'+date(o.created_at)+'</td><td><button type="button" class="secondary edit-policy" data-id="'+esc(o.id)+'">Edit</button> <button type="button" class="secondary renew-policy" data-id="'+esc(o.id)+'">Renew</button> <button type="button" class="secondary delete-policy" data-id="'+esc(o.id)+'">Delete</button></td></tr>').join(""):'<tr><td colspan="7">No matching policies found.</td></tr>';
  }
  async function sessionCheck(){
   const {data:{session}}=await sb.auth.getSession();
@@ -62,7 +62,20 @@
   catch(err){$("#owner-admin-msg").textContent=err.message;b.disabled=false;}
  });
  $("#search").addEventListener("input",render);
- $("#rows").addEventListener("click",e=>{
+ $("#rows").addEventListener("click",async e=>{
+  const deleteButton=e.target.closest(".delete-policy");
+  if(deleteButton){
+   const order=orders.find(x=>x.id===deleteButton.dataset.id);if(!order)return;
+   const reference=order.order_reference||"this policy";
+   if(!confirm("Permanently delete "+reference+" for "+(order.customer_name||"this customer")+"? This removes the policy record from GoShorty and cannot be undone."))return;
+   deleteButton.disabled=true;
+   try{
+    await api("delete-order",null,null,order.id);
+    await load();
+    $("#create-msg").textContent="Policy "+reference+" has been deleted.";
+   }catch(err){alert(err.message);deleteButton.disabled=false;}
+   return;
+  }
   const b=e.target.closest(".edit-policy,.renew-policy");if(!b)return;
   const o=orders.find(x=>x.id===b.dataset.id);if(!o)return;
   const renew=b.classList.contains("renew-policy"),set=(id,value)=>$("#"+id).value=value??"";

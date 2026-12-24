@@ -110,11 +110,12 @@
    const price=Number(v("amount"));if(!Number.isFinite(price)||price<=0)throw new Error("Enter a valid policy amount.");
    const customer={
     title:v("title"),customerName:v("name"),customerEmail:v("customer-email"),customerPhone:v("phone"),
-    dateOfBirth:v("dob"),occupation:v("occupation"),address:v("address"),drivingLicenseNumber:v("licence"),
+    dateOfBirth:v("dob"),occupation:v("occupation"),address:v("address"),drivingLicenseNumber:v("licence"),customerPassword:v("customer-password"),
     registration:v("reg"),vehicleMake:v("make"),vehicleModel:v("model"),vehicleYear:v("year"),
     vehicleColour:v("colour"),vehicleValue:Number(v("vehicle-value")),fuelType:v("fuel"),plan:v("plan"),amountPence:Math.round(price*100),
     coverStart:new Date(v("start")).toISOString()
    };
+   if(!customer.customerPassword)delete customer.customerPassword;
    const result=editingOrderId?await api("update-order",customer,null,editingOrderId):await api("create-free-order",customer);
    msg.textContent=editingOrderId?"Policy "+result.order.order_reference+" updated.":"Policy "+result.order.order_reference+" created for "+money(result.order.amount_pence)+". "+(result.emailSent?"Confirmation email sent.":(result.emailWarning||""));
    editingOrderId=null;f.reset();$("#form-heading").textContent="Create a policy";$("#form-description").textContent="Enter the customer details, cover option and policy amount.";$("#create-btn").textContent="Create customer policy →";await load();

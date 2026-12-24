@@ -5,9 +5,9 @@
  const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const money=p=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(Number(p||0)/100);
  const date=v=>v?new Date(v).toLocaleDateString("en-GB"):"—";
- async function api(action,customer,email,orderId){
+ async function api(action,customer,email,orderId,newPassword){
   const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error("Please sign in again.");
-  const res=await fetch(cfg.SUPABASE_URL+"/functions/v1/admin-portal",{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.SUPABASE_ANON_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({action,customer,email,orderId})});
+  const res=await fetch(cfg.SUPABASE_URL+"/functions/v1/admin-portal",{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.SUPABASE_ANON_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({action,customer,email,orderId,newPassword})});
   const data=await res.json();if(!res.ok)throw new Error(data.error||"Admin request failed.");return data;
  }
  async function load(){
@@ -36,6 +36,25 @@
  });
  $("#signout").addEventListener("click",async()=>{await sb.auth.signOut();location.reload();});
  $("#refresh").addEventListener("click",async()=>{try{await load();}catch(e){$("#login-msg").textContent=e.message;}});
+
+ $("#set-customer-password-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const b=$("#set-customer-password-btn"),msg=$("#set-customer-password-msg");
+  const email=$("#set-password-email").value.trim();
+  const password=$("#set-customer-password").value;
+  const confirmPassword=$("#confirm-customer-password").value;
+  if(password.length<8){msg.textContent="The new password must be at least 8 characters.";return;}
+  if(password!==confirmPassword){msg.textContent="The passwords do not match.";return;}
+  if(!confirm("Set a new password for the GoShorty account "+email+"? The customer's existing password will stop working."))return;
+  b.disabled=true;msg.textContent="Updating customer password…";
+  try{
+   const result=await api("set-customer-password",null,email,null,password);
+   msg.textContent=result.message||"Customer password updated.";
+   $("#set-customer-password-form").reset();
+  }catch(err){msg.textContent=err.message;}
+  finally{b.disabled=false;}
+ });
+
  $("#password-reset-form").addEventListener("submit",async e=>{
   e.preventDefault();
   const b=$("#send-password-reset"),msg=$("#password-reset-msg"),email=$("#reset-email").value.trim();

@@ -15,7 +15,7 @@ Original frontend implementation for **goshortyy.netlify.app**. This project is 
 ## Hosting
 GitHub Pages: deploy from branch `main`, folder `/ (root)`.
 
-Custom domain is set in `CNAME` to `goshortyy.netlify.app`. Do not add any other GoShorty domain to frontend configuration.
+The production site is hosted at `https://goshortyy.netlify.app`. No GitHub Pages `CNAME` file is used. Keep frontend URL configuration pointed at this Netlify address.
 
 ## Supabase configuration
 The existing GoShorty Supabase project is referenced in `assets/js/config.js`. Add the project's **publishable/anon key** to `SUPABASE_ANON_KEY`. Never put a service-role key, Stripe secret key, or Resend API key in frontend files.

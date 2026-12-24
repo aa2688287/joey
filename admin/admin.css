@@ -59,3 +59,5 @@
 .password-set-panel .msg{grid-column:1/-1;margin:0}
 @media(max-width:900px){.password-set-panel{grid-template-columns:1fr 1fr}.password-set-panel>div{grid-column:1/-1}}
 @media(max-width:700px){.password-set-panel{grid-template-columns:1fr}.password-set-panel>div{grid-column:auto}}
+
+#customer-password{width:100%;min-height:42px;padding:10px 12px;border:1px solid #494157;border-radius:8px;background:#171722;color:#fff;font:14px Arial}#customer-password+small{color:#b8b4c5;font-size:11px;line-height:1.5;font-weight:400}

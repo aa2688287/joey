@@ -50,3 +50,12 @@
   #owner-admin-panel th:nth-child(4){width:37%}
   #owner-admin-panel .remove-admin{padding:7px 6px;font-size:10px}
 }
+
+.password-set-panel{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(150px,1fr));align-items:end;gap:14px}
+.password-set-panel h2{margin:7px 0}
+.password-set-panel p{margin:5px 0 0}
+.password-set-panel label{display:grid;gap:7px;color:#ddd6e8;font-size:12px;font-weight:700}
+.password-set-panel input{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #494157;border-radius:8px;background:#171722;color:#fff;font:14px Arial}
+.password-set-panel .msg{grid-column:1/-1;margin:0}
+@media(max-width:900px){.password-set-panel{grid-template-columns:1fr 1fr}.password-set-panel>div{grid-column:1/-1}}
+@media(max-width:700px){.password-set-panel{grid-template-columns:1fr}.password-set-panel>div{grid-column:auto}}

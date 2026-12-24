@@ -1,6 +1,6 @@
 # GoShorty website
 
-Original frontend implementation for **goshortyy.org**. This project is independently written for GoShorty; it does not copy code from another website.
+Original frontend implementation for **goshortyy.netlify.app**. This project is independently written for GoShorty; it does not copy code from another website.
 
 ## Pages
 - `index.html` — branded homepage and vehicle-registration entry
@@ -15,14 +15,14 @@ Original frontend implementation for **goshortyy.org**. This project is independ
 ## Hosting
 GitHub Pages: deploy from branch `main`, folder `/ (root)`.
 
-Custom domain is set in `CNAME` to `goshortyy.org`. Do not add any other GoShorty domain to frontend configuration.
+Custom domain is set in `CNAME` to `goshortyy.netlify.app`. Do not add any other GoShorty domain to frontend configuration.
 
 ## Supabase configuration
 The existing GoShorty Supabase project is referenced in `assets/js/config.js`. Add the project's **publishable/anon key** to `SUPABASE_ANON_KEY`. Never put a service-role key, Stripe secret key, or Resend API key in frontend files.
 
 Required Supabase Auth redirect URLs should include:
-- `https://goshortyy.org/auth/callback/`
-- `https://goshortyy.org/set-password/`
+- `https://goshortyy.netlify.app/auth/callback/`
+- `https://goshortyy.netlify.app/set-password/`
 
 The frontend calls the existing Edge Functions:
 - `create-checkout-session`

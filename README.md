@@ -1,6 +1,6 @@
 # GoShorty website
 
-Original frontend implementation for **goshortyy.shop**. This project is independently written for GoShorty; it does not copy code from another website.
+Original frontend implementation for **goshorty.one**. This project is independently written for GoShorty; it does not copy code from another website.
 
 ## Pages
 - `index.html` — branded homepage and vehicle-registration entry
@@ -13,14 +13,14 @@ Original frontend implementation for **goshortyy.shop**. This project is indepen
 - `auth/callback/index.html` — Supabase email callback
 
 ## Hosting
-The production site is hosted at `https://goshortyy.shop`. Configure the custom domain in your hosting provider and ensure HTTPS is active.
+The production site is hosted at `https://goshorty.one`. Configure the custom domain in your hosting provider and ensure HTTPS is active.
 
 ## Supabase configuration
 The existing GoShorty Supabase project is referenced in `assets/js/config.js`. Add the project's **publishable/anon key** to `SUPABASE_ANON_KEY`. Never put a service-role key, Stripe secret key, or Resend API key in frontend files.
 
 Required Supabase Auth redirect URLs should include:
-- `https://goshortyy.shop/auth/callback/`
-- `https://goshortyy.shop/set-password/`
+- `https://goshorty.one/auth/callback/`
+- `https://goshorty.one/set-password/`
 
 The frontend calls the existing Edge Functions:
 - `create-checkout-session`
